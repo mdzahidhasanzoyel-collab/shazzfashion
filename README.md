@@ -1,21 +1,43 @@
-# Next.js template
+# Shazz Fashion
 
-This is a Next.js template with shadcn/ui.
+Premium fashion storefront built with Next.js App Router, React, TypeScript, and Tailwind CSS.
 
-## Adding components
+## Development
 
-To add components to your app, run the following command:
+```powershell
+npm install
+npm run dev
+```
 
-```bash
+## Checks
+
+```powershell
+npm run lint
+npm run typecheck
+npm run build
+```
+
+## Browser smoke test
+
+Install the Playwright browser once, then run the end-to-end smoke test:
+
+```powershell
+npx playwright install chromium
+npm run test:e2e
+```
+
+Playwright starts the local Next.js development server and checks the homepage.
+
+## shadcn/ui
+
+Add components with:
+
+```powershell
 npx shadcn@latest add button
 ```
 
-This will place the ui components in the `components` directory.
-
-## Using components
-
-To use the components in your app, import them as follows:
+Use the component in React files with:
 
 ```tsx
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button"
 ```
