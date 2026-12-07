@@ -1,18 +1,26 @@
-name: SHAZZ Fashion Temporary Preview Build
+name: SHAZZ Fashion Cloudflare Production Deploy
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - master
 
 permissions:
   contents: read
 
+concurrency:
+  group: shazz-fashion-cloudflare-production
+  cancel-in-progress: false
+
 jobs:
-  build:
+  production-deploy:
+    name: Build and Deploy Production
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
-      - name: Checkout repository
+      - name: Checkout latest source
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -21,24 +29,35 @@ jobs:
           node-version: 24
           cache: npm
 
-      - name: Install dependencies
+      - name: Install locked dependencies
         run: npm ci
 
-      - name: Build OpenNext for Cloudflare
+      - name: Build OpenNext application
         run: npx opennextjs-cloudflare build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Deploy SHAZZ Fashion to Cloudflare Workers
+        run: npx opennextjs-cloudflare deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Configure production runtime secrets
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: whoami
+          secrets: |
+            NEXT_PUBLIC_SUPABASE_URL
+            NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+            SMS_ENCRYPTION_KEY
+            GEMINI_API_KEY
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
           SMS_ENCRYPTION_KEY: ${{ secrets.SMS_ENCRYPTION_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          NEXT_TELEMETRY_DISABLED: "1"
-
-      - name: Upload preview build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: shazz-fashion-preview-build
-          path: |
-            .open-next/
-            wrangler.jsonc
-          if-no-files-found: error
-          retention-days: 1
