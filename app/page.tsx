@@ -157,7 +157,7 @@ type ShazzHeroImage = {
 }
 export default function Page() {
   const router = useRouter()
-  const isScrolling = usePauseAutoSlides()
+  const isScrolling = usePauseAutoSlides(1800)
 
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
 
@@ -500,31 +500,43 @@ export default function Page() {
   }, [heroImages.length, isScrolling])
 
   // SHAZZ_CATEGORY_PRODUCT_AUTO_SLIDE_V1
+// Automatically slide each product category row horizontally.
   useEffect(() => {
+    // Pause product auto-slide while the homepage is scrolling.
     if (isScrolling) return
 
-    const timer = window.setInterval(() => {
-      document
-        .querySelectorAll<HTMLElement>("[data-shazz-category-carousel]")
-        .forEach((carousel) => {
-          const maxScroll = carousel.scrollWidth - carousel.clientWidth
+    const carousels = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        "[data-shazz-category-carousel]"
+      )
+    )
 
-          if (maxScroll <= 1) return
+    if (carousels.length === 0) return
 
-          const atEnd = carousel.scrollLeft >= maxScroll - 4
+    const timers = carousels.map((carousel) =>
+      window.setInterval(() => {
+        const pageWidth = carousel.clientWidth
+        const maxScrollLeft = carousel.scrollWidth - pageWidth
 
-          carousel.scrollTo({
-            left: atEnd
+        if (pageWidth <= 0 || maxScrollLeft <= 8) return
+
+        const nextScrollLeft = carousel.scrollLeft + pageWidth
+
+        carousel.scrollTo({
+          left:
+            nextScrollLeft >= maxScrollLeft - 8
               ? 0
-              : Math.min(carousel.scrollLeft + carousel.clientWidth, maxScroll),
-            behavior: "smooth",
-          })
+              : nextScrollLeft,
+          behavior: "smooth",
         })
-    }, 6000)
+      }, 3500)
+    )
 
-    return () => window.clearInterval(timer)
-  }, [storeProducts.length, categories.length, isScrolling])
-  // SHAZZ_FEATURED_CATEGORY_CAROUSEL_V1
+    return () => {
+      timers.forEach((timer) => window.clearInterval(timer))
+    }
+  }, [categories.length, storeProducts.length, isScrolling])
+// SHAZZ_FEATURED_CATEGORY_CAROUSEL_V1
   // SHAZZ_FEATURED_CATEGORY_SMOOTH_SLIDE_V1
   useEffect(() => {
     if (isScrolling || categories.length < 2) return
@@ -635,7 +647,7 @@ function renderCatalogueProductCard(product: StoreProduct) {
         )}
 
         <Link
-          prefetch={true}
+          prefetch={false}
           href={`/products/${product.slug}`}
           className="absolute inset-0 z-0 block"
           aria-label={`View ${product.name}`}
@@ -680,7 +692,7 @@ function renderCatalogueProductCard(product: StoreProduct) {
       {/* SHAZZ_PRODUCT_INFO_NO_BOX_BOLD_SINGLE_LINE_V1 */}
       <div className="mt-3 flex min-w-0 flex-col items-center justify-center gap-1.5 text-center">
         <Link
-          prefetch={true}
+          prefetch={false}
           href={`/products/${product.slug}`}
           title={product.name}
           className="w-full truncate text-[13px] font-medium leading-5 text-[#000000] sm:text-lg"
@@ -1091,7 +1103,10 @@ function renderCatalogueProductCard(product: StoreProduct) {
       </>
     ) : (
       <>
-        <PromoBanners onSelectCategory={chooseCategory} />
+        <PromoBanners
+          onSelectCategory={chooseCategory}
+          availableCategories={categories.map((category) => category.name)}
+        />
 
         {categories
           .filter((category) =>
@@ -1125,7 +1140,7 @@ function renderCatalogueProductCard(product: StoreProduct) {
                 <div
                   data-shazz-category-carousel
                   className="w-full overflow-x-auto"
-                  style={{ scrollbarWidth: "none", scrollBehavior: "smooth" }}
+                  style={{ scrollbarWidth: "none" }}
                 >
                   <div className="flex">
                     {Array.from(

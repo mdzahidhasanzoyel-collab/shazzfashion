@@ -19,10 +19,12 @@ type PromoImage = {
 
 type Props = {
   onSelectCategory: (categoryName: string) => void
+  availableCategories: string[]
 }
 
 export default function PromoBanners({
   onSelectCategory,
+  availableCategories,
 }: Props) {
   const supabase = useMemo(() => createClient(), [])
   const isScrolling = usePauseAutoSlides()
@@ -88,6 +90,13 @@ export default function PromoBanners({
     activeIndex: number
   ) {
     const currentImage = images[activeIndex]
+    const targetCategory = currentImage?.target_category?.trim() ?? ""
+    const hasValidCategory =
+      targetCategory.length > 0 &&
+      availableCategories.some(
+        (category) =>
+          category.trim().toLowerCase() === targetCategory.toLowerCase()
+      )
 
     if (!currentImage) {
       return (
@@ -103,9 +112,18 @@ export default function PromoBanners({
     return (
       <button
         type="button"
-        aria-label={`Shop ${title}`}
-        onClick={() => onSelectCategory(currentImage.target_category)}
-        className="block w-full overflow-hidden rounded-sm bg-gray-100 text-left"
+        aria-label={
+          hasValidCategory
+            ? `Shop ${title}`
+            : `${title} category unavailable`
+        }
+        disabled={!hasValidCategory}
+        onClick={() => {
+          if (hasValidCategory) {
+            onSelectCategory(targetCategory)
+          }
+        }}
+        className="block w-full overflow-hidden rounded-sm bg-gray-100 text-left disabled:cursor-not-allowed"
       >
         <div className="relative aspect-[2.8/1] w-full overflow-hidden sm:aspect-[3.5/1]">
           {images.map((image, slideIndex) => {
@@ -132,6 +150,11 @@ export default function PromoBanners({
               />
             )
           })}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-black/35 px-2 py-2 sm:py-3">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white sm:text-xs">
+              {title === "New Arrivals" ? "NEW ARRIVAL" : "TRENDING"}
+            </span>
+          </div>
         </div>
       </button>
     )

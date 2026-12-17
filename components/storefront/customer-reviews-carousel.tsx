@@ -6,11 +6,15 @@ import { usePauseAutoSlides } from "@/components/storefront/use-pause-auto-slide
 
 type CustomerReview = {
   id: string
+  product_id?: string | null
   customer_name: string
   review_text: string
   rating: number
   sort_order: number
   created_at: string
+  product_name?: string | null
+  product_slug?: string | null
+  product_image_url?: string | null
 }
 
 export default function CustomerReviewsCarousel() {
@@ -109,8 +113,35 @@ export default function CustomerReviewsCarousel() {
         {visibleReviews.map((review) => (
           <article
             key={review.id}
+            role={review.product_slug ? "link" : undefined}
+            tabIndex={review.product_slug ? 0 : undefined}
+            onClick={() => {
+              if (review.product_slug) {
+                window.location.href = `/products/${review.product_slug}`
+              }
+            }}
+            onKeyDown={(event) => {
+              if (
+                review.product_slug &&
+                (event.key === "Enter" || event.key === " ")
+              ) {
+                event.preventDefault()
+                window.location.href = `/products/${review.product_slug}`
+              }
+            }}
             className="flex min-w-0 flex-col rounded-xl border border-[#873B5A]/25 bg-[#FFF1F6] p-5 transition-colors duration-200 hover:border-[#873B5A]/70"
           >
+            {review.product_image_url && (
+              <div className="mb-4 flex w-full justify-center overflow-hidden rounded-lg bg-white">
+                <img
+                  src={review.product_image_url}
+                  alt={review.product_name || "Reviewed product"}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-48 w-full object-contain"
+                />
+              </div>
+            )}
             <div
               className="mb-3 flex items-center gap-1"
               aria-label={`${review.rating} out of 5 stars`}

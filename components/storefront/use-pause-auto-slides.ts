@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 
-export function usePauseAutoSlides() {
+export function usePauseAutoSlides(pauseDurationMs = 1000) {
   const [isScrolling, setIsScrolling] = useState(false)
   const timeoutRef = useRef<number | undefined>(undefined)
 
@@ -17,7 +17,7 @@ export function usePauseAutoSlides() {
       timeoutRef.current = window.setTimeout(() => {
         setIsScrolling(false)
         timeoutRef.current = undefined
-      }, 1000)
+      }, pauseDurationMs)
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true })

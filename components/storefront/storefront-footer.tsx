@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import {
+  DEFAULT_FOOTER_CONTENT,
   type FooterContent,
 } from "@/lib/footer-settings"
 
@@ -19,7 +20,7 @@ const footerLinkClass =
   "relative inline-block transition-colors duration-300 hover:text-[#FF4F9A] hover:underline hover:underline-offset-4"
 
 export default function StorefrontFooter() {
-  const [content, setContent] = useState<FooterContent | null>(null)
+  const [content, setContent] = useState<FooterContent>(DEFAULT_FOOTER_CONTENT)
   const [paymentMethods, setPaymentMethods] = useState<FooterPaymentMethod[]>([])
   const [openMobileSectionId, setOpenMobileSectionId] = useState<string | null>(null)
   const [openMobileItemKey, setOpenMobileItemKey] = useState<string | null>(null)
