@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation"
 import StorefrontHeader from "@/components/storefront/storefront-header"
 import StorefrontFooter from "@/components/storefront/storefront-footer"
 
-function CartFloatingButton() {
+function CartFloatingButton({ mobileMenuOpen }: { mobileMenuOpen: boolean }) {
   const [cartCount, setCartCount] = useState(0)
 
   useEffect(() => {
@@ -39,36 +39,48 @@ function CartFloatingButton() {
   }, [])
 
   return (
-    <a
-      href="/cart"
-      aria-label={`Shopping cart, ${cartCount} items`}
-      className="fixed bottom-[calc(env(safe-area-inset-bottom)+7.5rem)] right-3 z-[100] flex h-9 w-9 items-center justify-center rounded-full bg-[#E83E8C] text-white shadow-sm transition hover:scale-105 hover:bg-[#d92f7d] focus:outline-none focus:ring-2 focus:ring-pink-200 sm:right-4 lg:bottom-[9.5rem] lg:right-5 lg:h-14 lg:w-14 lg:shadow-xl lg:focus:ring-4"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        className="h-4 w-4 lg:h-7 lg:w-7"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
+    <>
+      <a
+        href="/cart"
+        aria-label={`Shopping cart, ${cartCount} items`}
+        className="fixed bottom-[calc(env(safe-area-inset-bottom)+7.5rem)] right-3 z-[100] hidden h-14 w-14 items-center justify-center rounded-full bg-[#E83E8C] text-white shadow-xl transition hover:scale-105 hover:bg-[#d92f7d] focus:outline-none focus:ring-4 focus:ring-pink-200 lg:flex lg:bottom-[9.5rem] lg:right-5"
       >
-        <circle cx="9" cy="21" r="1" />
-        <circle cx="20" cy="21" r="1" />
-        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-      </svg>
+        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
 
-      {cartCount > 0 && (
-        <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[9px] font-extrabold leading-none text-[#E83E8C] ring-1 ring-[#E83E8C] lg:-right-1.5 lg:-top-1.5 lg:h-5 lg:min-w-5 lg:text-[10px] lg:ring-2">
-          {cartCount > 99 ? "99+" : cartCount}
-        </span>
+        {cartCount > 0 && (
+          <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[10px] font-extrabold leading-none text-[#E83E8C] ring-2 ring-[#E83E8C]">
+            {cartCount > 99 ? "99+" : cartCount}
+          </span>
+        )}
+      </a>
+
+      {mobileMenuOpen && (
+        <a
+          href="/cart"
+          aria-label={`Shopping cart, ${cartCount} items`}
+          className="fixed bottom-[calc(env(safe-area-inset-bottom)+1.5rem)] right-[5.25rem] z-[120] flex h-11 w-11 items-center justify-center rounded-full bg-[#E83E8C] text-white shadow-lg ring-2 ring-white transition-all duration-300 animate-in zoom-in"
+        >
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          {cartCount > 0 && (
+            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[9px] font-extrabold text-[#E83E8C]">
+              {cartCount > 99 ? "99+" : cartCount}
+            </span>
+          )}
+        </a>
       )}
-    </a>
+    </>
   )
 }
 
-function InstantAssistantFloatingButton() {
+function InstantAssistantFloatingButton({ mobileMenuOpen }: { mobileMenuOpen: boolean }) {
   const [isOpen, setIsOpen] = useState(false)
   const [question, setQuestion] = useState("")
   const [isSending, setIsSending] = useState(false)
@@ -216,103 +228,132 @@ function InstantAssistantFloatingButton() {
         onClick={() => setIsOpen((current) => !current)}
         aria-label={isOpen ? "Close Instant Assistant" : "Open Instant Assistant"}
         aria-expanded={isOpen}
-        className="ml-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#E83E8C] text-white shadow-sm transition hover:scale-105 hover:bg-[#d92f7d] focus:outline-none focus:ring-2 focus:ring-pink-200 lg:h-14 lg:w-14 lg:shadow-xl lg:focus:ring-4"
+        className="ml-auto hidden h-14 w-14 items-center justify-center rounded-full bg-[#E83E8C] text-white shadow-xl transition hover:scale-105 hover:bg-[#d92f7d] focus:outline-none focus:ring-4 focus:ring-pink-200 lg:flex"
       >
         {isOpen ? (
-          <svg viewBox="0 0 24 24" className="h-4 w-4 lg:h-7 lg:w-7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
             <path d="m18 6-12 12M6 6l12 12" />
           </svg>
         ) : (
-          <svg viewBox="0 0 24 24" className="h-4 w-4 lg:h-7 lg:w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" />
             <path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14Z" />
           </svg>
         )}
       </button>
+
+      {mobileMenuOpen && (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-label="Open Instant Assistant"
+          className="fixed bottom-[calc(env(safe-area-inset-bottom)+5rem)] right-[3.5rem] z-[120] flex h-11 w-11 items-center justify-center rounded-full bg-[#E83E8C] text-white shadow-lg ring-2 ring-white transition-all duration-300 animate-in zoom-in lg:hidden"
+        >
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" />
+            <path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14Z" />
+          </svg>
+        </button>
+      )}
     </div>
   )
 }
 
-function WhatsAppFloatingButton() {
+function WhatsAppFloatingButton({ mobileMenuOpen }: { mobileMenuOpen: boolean }) {
   const [isOpen, setIsOpen] = useState(false)
 
   const whatsappUrl =
     "https://wa.me/8801857337778?text=Hello%20SHAZZ%20Fashion%2C%20I%20need%20assistance."
 
   return (
-    <div className="fixed bottom-[calc(env(safe-area-inset-bottom)+1.5rem)] right-3 z-[100] sm:right-4 lg:bottom-5 lg:right-5">
-      {isOpen && (
-        <div
-          role="dialog"
-          aria-label="WhatsApp contact"
-          className="mb-4 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl"
-        >
-          <div className="bg-[#075E54] px-5 py-4 text-white">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-base font-bold">SHAZZ Fashion</p>
-                <p className="mt-1 text-xs text-white/85">
-                  WhatsApp Customer Support
-                </p>
+    <>
+      <div className="fixed bottom-[calc(env(safe-area-inset-bottom)+1.5rem)] right-3 z-[100] sm:right-4 lg:bottom-5 lg:right-5">
+        {isOpen && (
+          <div
+            role="dialog"
+            aria-label="WhatsApp contact"
+            className="mb-4 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl"
+          >
+            <div className="bg-[#075E54] px-5 py-4 text-white">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-base font-bold">SHAZZ Fashion</p>
+                  <p className="mt-1 text-xs text-white/85">WhatsApp Customer Support</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close WhatsApp popup"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-xl text-white hover:bg-white/15"
+                >
+                  ×
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                aria-label="Close WhatsApp popup"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-xl text-white hover:bg-white/15"
+            </div>
+
+            <div className="p-4">
+              <p className="text-sm leading-6 text-gray-700">
+                Hello! Need help with an order or product? Chat with us on WhatsApp.
+              </p>
+
+              <p className="mt-3 text-sm font-semibold text-gray-900">
+                +880 1857-337778
+              </p>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#1ebe5d]"
               >
-                ×
-              </button>
+                <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.496.099-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.711.226 1.358.194 1.87.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.149-.272-.347-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c-.002-5.45 4.437-9.884 9.893-9.884 2.64.001 5.122 1.03 6.986 2.896a9.825 9.825 0 012.892 6.99c-.002 5.45-4.437 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.946L.057 24l6.304-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                </svg>
+                Continue to WhatsApp
+              </a>
             </div>
           </div>
-
-          <div className="p-4">
-            <p className="text-sm leading-6 text-gray-700">
-              Hello! Need help with an order or product? Chat with us on WhatsApp.
-            </p>
-
-            <p className="mt-3 text-sm font-semibold text-gray-900">
-              +880 1857-337778
-            </p>
-
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#1ebe5d]"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.496.099-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.711.226 1.358.194 1.87.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.149-.272-.347-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c-.002-5.45 4.437-9.884 9.893-9.884 2.64.001 5.122 1.03 6.986 2.896a9.825 9.825 0 012.892 6.99c-.002 5.45-4.437 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.946L.057 24l6.304-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-              </svg>
-              Continue to WhatsApp
-            </a>
-          </div>
-        </div>
-      )}
-
-      <button
-        type="button"
-        onClick={() => setIsOpen((current) => !current)}
-        aria-label={isOpen ? "Close WhatsApp contact" : "Open WhatsApp contact"}
-        aria-expanded={isOpen}
-        className="ml-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition hover:scale-105 hover:bg-[#1ebe5d] focus:outline-none focus:ring-2 focus:ring-green-200 lg:h-14 lg:w-14 lg:shadow-lg lg:focus:ring-4"
-      >
-        {isOpen ? (
-          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current lg:h-7 lg:w-7" aria-hidden="true">
-            <path d="M18.3 5.71 12 12l6.3 6.29-1.42 1.42L10.59 13.4 4.3 19.71l-1.42-1.42L9.17 12 2.88 5.71 4.3 4.29l6.29 6.3 6.29-6.3z" />
-          </svg>
-        ) : (
-          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current lg:h-8 lg:w-8" aria-hidden="true">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.496.099-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.711.226 1.358.194 1.87.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.149-.272-.347-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c-.002-5.45 4.437-9.884 9.893-9.884c2.64.001 5.122 1.03 6.986 2.896a9.825 9.825 0 012.892 6.99c-.002 5.45-4.437 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16.335.157 11.892c0 2.096.547 4.142 1.588 5.946L.057 24l6.304-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-          </svg>
         )}
-      </button>
-    </div>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen((current) => !current)}
+          aria-label={isOpen ? "Close WhatsApp contact" : "Open WhatsApp contact"}
+          aria-expanded={isOpen}
+          className="ml-auto hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:bg-[#1ebe5d] focus:outline-none focus:ring-4 focus:ring-green-200 lg:flex"
+        >
+          {isOpen ? (
+            <svg viewBox="0 0 24 24" className="h-7 w-7 fill-current" aria-hidden="true">
+              <path d="M18.3 5.71 12 12l6.3 6.29-1.42 1.42L10.59 13.4 4.3 19.71l-1.42-1.42L9.17 12 2.88 5.71 4.3 4.29l6.29 6.3 6.29-6.3z" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" className="h-8 w-8 fill-current" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.496.099-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.711.226 1.358.194 1.87.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.149-.272-.347-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c-.002-5.45 4.437-9.884 9.893-9.884c2.64.001 5.122 1.03 6.986 2.896a9.825 9.825 0 012.892 6.99c-.002 5.45-4.437 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.946L.057 24l6.304-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+            </svg>
+          )}
+        </button>
+      </div>
+
+      {mobileMenuOpen && (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-label="Open WhatsApp contact"
+          className="fixed bottom-[calc(env(safe-area-inset-bottom)+6.5rem)] right-3 z-[120] flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg ring-2 ring-white transition-all duration-300 animate-in zoom-in lg:hidden"
+        >
+          <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.496.099-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.711.226 1.358.194 1.87.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.149-.272-.347-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c-.002-5.45 4.437-9.884 9.893-9.884 2.64.001 5.122 1.03 6.986 2.896a9.825 9.825 0 012.892 6.99c-.002 5.45-4.437 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.946L.057 24l6.304-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+          </svg>
+        </button>
+      )}
+    </>
   )
 }
 
 export default function StorefrontShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
+  const [mobileHelpOpen, setMobileHelpOpen] = useState(false)
+
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return children
 
   return (
@@ -320,9 +361,30 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
       <StorefrontHeader />
       {children}
       <StorefrontFooter />
-      <CartFloatingButton />
-      <InstantAssistantFloatingButton />
-      <WhatsAppFloatingButton />
+
+      <CartFloatingButton mobileMenuOpen={mobileHelpOpen} />
+      <InstantAssistantFloatingButton mobileMenuOpen={mobileHelpOpen} />
+      <WhatsAppFloatingButton mobileMenuOpen={mobileHelpOpen} />
+
+      <button
+        type="button"
+        onClick={() => setMobileHelpOpen((current) => !current)}
+        aria-label={mobileHelpOpen ? "Close help menu" : "Open help menu"}
+        aria-expanded={mobileHelpOpen}
+        className="fixed bottom-[calc(env(safe-area-inset-bottom)+1.5rem)] right-3 z-[130] flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-[#E83E8C] text-white shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-pink-300 lg:hidden"
+      >
+        {mobileHelpOpen ? (
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+            <path d="m18 6-12 12M6 6l12 12" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.6 9a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2-2.4 3.5" />
+            <path d="M12 17h.01" />
+          </svg>
+        )}
+      </button>
     </>
   )
 }
