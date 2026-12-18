@@ -1,3 +1,4 @@
+
 "use client"
 
 import CustomerReviewsCarousel from "@/components/storefront/customer-reviews-carousel"
@@ -742,7 +743,10 @@ export default function Page() {
   return (
     <main className="min-h-screen bg-white pb-20 text-[#171313] lg:pb-0">
       <div className="flex flex-col">
-        <section id="browse" className="scroll-mt-32 order-2 border-y border-black/10 bg-white lg:order-2">
+        <section
+          id="browse"
+          className="scroll-mt-32 -mt-3 order-2 border-y border-black/10 bg-white sm:mt-0 lg:order-2"
+        >
           <div className="mx-auto max-w-[1440px] px-5 pt-0 pb-16 sm:px-8 sm:pt-3 sm:pb-20 lg:px-12 lg:pt-8">
             <h2 className="mb-6 text-center font-serif text-2xl tracking-[-0.025em] text-[#171313] sm:text-3xl">
               Shop by Category
@@ -1012,7 +1016,7 @@ export default function Page() {
             </div>
           )}
 
-          <div className="absolute inset-x-3 inset-y-0 z-0 h-full w-auto overflow-hidden rounded-2xl bg-white sm:inset-x-0 sm:w-full sm:rounded-none">
+          <div className="absolute inset-x-3 inset-y-0 z-0 h-full w-auto overflow-hidden rounded-3xl bg-white sm:inset-x-0 sm:w-full sm:rounded-none">
             {heroImagesLoaded && heroImages.length > 0 ? (
               <>
                 {previousHeroIndex !== null && heroImages[previousHeroIndex] && (
