@@ -249,3 +249,253 @@ export default function StorefrontHeader() {
     } catch (error) {
       console.warn("Header category cache could not be restored:", error)
     }
+    }
+
+    async function loadStoreCategories() {
+      if (!supabase) return
+
+      try {
+        const categoryPromise = supabase
+          .from("categories")
+          .select("id, name, slug, image_url")
+          .eq("is_active", true)
+          .order("sort_order", { ascending: true })
+          .order("name", { ascending: true })
+
+        const subcategoryPromise = supabase
+          .from("subcategories")
+          .select("id, category_id, name, slug, image_url")
+          .eq("is_active", true)
+          .order("sort_order", { ascending: true })
+          .order("name", { ascending: true })
+
+        const productPromise = supabase
+          .from("products")
+          .select("id, category_id, subcategory_id, name, slug, price, compare_at_price, image_url, gallery_urls, sizes, colors, is_featured, sort_order")
+          .eq("is_active", true)
+          .order("sort_order", { ascending: true })
+          .order("name", { ascending: true })
+
+        const categoryResult = await categoryPromise
+
+        if (cancelled) return
+
+        if (!categoryResult.error && categoryResult.data) {
+          const loadedCategories: StoreCategory[] = categoryResult.data.map((row) => {
+            const original = defaultCategories.find((item) => item.name === row.name)
+            return {
+              id: row.id,
+              slug: row.slug,
+              name: row.name,
+              image_url: row.image_url,
+              icon: original?.icon ?? Shirt,
+              tone: original?.tone ?? "stone",
+            }
+          })
+
+          setCategories(loadedCategories)
+        } else if (categoryResult.error) {
+          console.error("Category loading failed:", categoryResult.error)
+        }
+
+        const [subcategoryResult, productResult] = await Promise.all([
+          subcategoryPromise,
+          productPromise,
+        ])
+
+        if (cancelled) return
+
+        if (!subcategoryResult.error && subcategoryResult.data) {
+          setSubcategories(subcategoryResult.data)
+        } else if (subcategoryResult.error) {
+          console.error("Subcategory loading failed:", subcategoryResult.error)
+        }
+
+        if (!productResult.error && productResult.data) {
+          setStoreProducts(productResult.data as StoreProduct[])
+        } else if (productResult.error) {
+          console.error("Product loading failed:", productResult.error)
+        }
+      } catch (error) {
+        console.error("Unable to load storefront categories:", error)
+      }
+    }
+
+    void loadStoreCategories()
+    return () => { cancelled = true }
+  }, [supabase])
+
+  const currentMegaMenuData = useMemo(() => {
+    const entries = categories.map((category) => {
+      const fallback = megaMenuData[category.name]
+      const savedSubcategories =
+        category.id && subcategories !== null
+          ? subcategories.filter((item) => item.category_id === category.id).map((item) => item.name)
+          : null
+
+      return [
+        category.name,
+        {
+          subcategories: savedSubcategories ?? fallback?.subcategories ?? [],
+          products: fallback?.products ?? [],
+        },
+      ] as const
+    })
+
+    return Object.fromEntries(entries) as Record<string, { subcategories: string[]; products: string[] }>
+  }, [categories, subcategories])
+
+  const activeMegaMenuData = activeMegaCategory
+    ? currentMegaMenuData[activeMegaCategory] ?? megaMenuData[activeMegaCategory] ?? { subcategories: [], products: [] }
+    : { subcategories: [], products: [] }
+
+  const activeMegaCategoryId = categories.find((category) => category.name === activeMegaCategory)?.id
+
+  const activeMegaSubcategoryItems =
+    activeMegaCategoryId && subcategories !== null
+      ? subcategories
+          .filter((item) => item.category_id === activeMegaCategoryId)
+          .map((item) => ({ id: item.id, name: item.name, image_url: item.image_url ?? null }))
+      : activeMegaMenuData.subcategories.map((name) => ({ id: null, name, image_url: null }))
+
+  const activeMegaSubcategoryId =
+    activeMegaSubcategoryItems.find((item) => item.id === selectedMegaSubcategoryId)?.id ??
+    activeMegaSubcategoryItems[0]?.id ??
+    null
+
+  const activeMegaProducts = storeProducts.filter(
+    (product) =>
+      product.category_id === activeMegaCategoryId &&
+      product.subcategory_id === activeMegaSubcategoryId
+  )
+
+  const activeMegaCategoryImage = categories.find((category) => category.name === activeMegaCategory)?.image_url
+
+  const matchingCategories = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase()
+    return query ? categories.filter((category) => category.name.toLowerCase().includes(query)) : []
+  }, [categories, searchQuery])
+
+  function chooseCategory(name: string) {
+    setMobileCategoryPopupOpen(false)
+    setSearchQuery("")
+    setSearchOpen(false)
+    setMobileMenuOpen(false)
+    setActiveMegaCategory(null)
+
+    if (window.location.pathname === "/") {
+      window.dispatchEvent(new CustomEvent("shazz-select-category", { detail: name }))
+    } else {
+      router.push("/#catalogue")
+    }
+  }
+
+  function openPanel(panel: PanelName) {
+    setMobileMenuOpen(false)
+    setActivePanel(panel)
+  }
+
+  useEffect(() => {
+    if (!activeMegaCategory) return
+
+    function handleOutsideClick(event: MouseEvent) {
+      const area = document.getElementById("shazz-category-navigation-area")
+      if (area && event.target instanceof Node && area.contains(event.target)) return
+      setActiveMegaCategory(null)
+    }
+
+    document.addEventListener("mousedown", handleOutsideClick)
+    return () => document.removeEventListener("mousedown", handleOutsideClick)
+  }, [activeMegaCategory])
+
+  useEffect(() => {
+    const handleOpenPanel = (event: Event) => {
+      const panel = (event as CustomEvent<PanelName>).detail
+      if (panel === "account" || panel === "wishlist" || panel === "bag") setActivePanel(panel)
+    }
+
+    window.addEventListener("shazz-open-panel", handleOpenPanel)
+    return () => window.removeEventListener("shazz-open-panel", handleOpenPanel)
+  }, [])
+
+  useEffect(() => {
+    if (!activePanel && !mobileMenuOpen && !searchOpen && !activeMegaCategory) return
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setActivePanel(null)
+        setMobileMenuOpen(false)
+        setSearchOpen(false)
+        setActiveMegaCategory(null)
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [activePanel, mobileMenuOpen, searchOpen, activeMegaCategory])
+
+  return (
+    <>
+      <div className="sticky top-0 z-50">
+        {/* Phone number bar: desktop/tablet only */}
+        <div className="hidden h-10 w-full items-center justify-center gap-2 bg-[#873B5A] px-4 text-white lg:flex">
+          <PhoneCall size={17} strokeWidth={2.6} aria-hidden="true" />
+          <span className="font-serif text-base font-extrabold tracking-[0.12em] sm:text-lg">
+            01857337778
+          </span>
+        </div>
+
+        <header className="relative z-40 border-b border-black/10 bg-white" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
+          <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-[100px] sm:px-8 lg:px-12">
+            {/* Brand: stays on the far left */}
+            <div className="flex min-w-0 flex-1 items-center gap-3 lg:gap-5">
+              <Link
+                href="/"
+                aria-label="SHAZZ Fashion home"
+                className="group -ml-5 flex shrink-0 items-center gap-1 sm:-ml-6 sm:gap-1 lg:-ml-10"
+              >
+                <video
+                  src="/shazz-logo-animation.mp4"
+                  autoPlay
+                  muted
+                  playsInline
+                  preload="auto"
+                  aria-label="SHAZZ animated logo"
+                  onTimeUpdate={(event) => {
+                    const video = event.currentTarget
+
+                    if (video.currentTime >= 0.5 && !video.paused) {
+                      video.pause()
+
+                      window.setTimeout(() => {
+                        const restart = () => {
+                          void video.play().catch(() => {})
+                        }
+
+                        video.addEventListener("seeked", restart, { once: true })
+                        video.currentTime = 0
+                      }, 1500)
+                    }
+                  }}
+                  className="shazz-logo-bounce h-[64px] w-[133px] object-contain mix-blend-multiply sm:h-[82px] sm:w-[156px] lg:h-[90px] lg:w-[171px]"
+                />
+
+                <span className="shazz-brand-text hidden shrink-0 flex-col items-start justify-center gap-0 whitespace-nowrap text-[18px] font-bold uppercase leading-[0.82] tracking-[-0.035em] text-[#873B5A] transition-colors duration-300 group-hover:text-black group-active:text-black sm:flex sm:text-[21px] lg:text-[25px]" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
+                  <span className="shazz-brand-enter-right">SHAZZ</span>
+                  <span className="shazz-brand-enter-left">FASHION</span>
+                </span>
+              </Link>
+
+              <nav aria-label="SHAZZ Main Navigation V1" className="hidden min-w-0 items-center gap-6 lg:ml-auto lg:flex lg:translate-x-6 xl:gap-8">
+                <Link href="/" aria-label="Home" className="whitespace-nowrap text-base font-bold text-[#873B5A] transition-colors duration-300 hover:text-black hover:underline hover:decoration-black hover:decoration-2 hover:underline-offset-8">
+                  <House size={21} strokeWidth={2.2} aria-hidden="true" />
+                </Link>
+                <Link href="/your-orders" aria-label="Your Orders" className="whitespace-nowrap text-base font-bold text-[#873B5A] transition-colors duration-300 hover:text-black hover:underline hover:decoration-black hover:decoration-2 hover:underline-offset-8">
+                  <Package size={21} strokeWidth={2.2} aria-hidden="true" />
+                </Link>
+                <Link href="/footer/about-us/about" aria-label="About Us" className="whitespace-nowrap text-base font-bold text-[#873B5A] transition-colors duration-300 hover:text-black hover:underline hover:decoration-black hover:decoration-2 hover:underline-offset-8">
+                  <Info size={21} strokeWidth={2.2} aria-hidden="true" />
+                </Link>
+                <Link href="/footer/about-us/contact" aria-label="Contact" className="whitespace-nowrap text-base font-bold text-[#873B5A] transition-colors duration-300 hover:text-black hover:underline hover:decoration-black hover:decoration-2 hover:underline-offset-8">
+                  <Headset size={21} strokeWidth={2.2} aria-hidden="true" />
+                </Link>
