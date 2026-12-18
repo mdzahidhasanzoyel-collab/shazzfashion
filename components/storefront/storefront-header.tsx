@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
@@ -452,7 +451,7 @@ export default function StorefrontHeader() {
               <Link
                 href="/"
                 aria-label="SHAZZ Fashion home"
-                className="group -ml-3 flex shrink-0 items-center gap-1 sm:-ml-6 sm:gap-1 lg:-ml-10"
+                className="group -ml-5 flex shrink-0 items-center gap-1 sm:-ml-6 sm:gap-1 lg:-ml-10"
               >
                 <video
                   src="/shazz-logo-animation.mp4"
@@ -480,7 +479,7 @@ export default function StorefrontHeader() {
                   className="shazz-logo-bounce h-[70px] w-[133px] object-contain mix-blend-multiply sm:h-[82px] sm:w-[156px] lg:h-[90px] lg:w-[171px]"
                 />
 
-                <span className="shazz-brand-text flex shrink-0 flex-col items-start justify-center gap-0 whitespace-nowrap text-[18px] font-bold uppercase leading-[0.82] tracking-[-0.035em] text-[#873B5A] transition-colors duration-300 group-hover:text-black group-active:text-black sm:text-[21px] lg:text-[25px]" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
+                <span className="shazz-brand-text hidden shrink-0 flex-col items-start justify-center gap-0 whitespace-nowrap text-[18px] font-bold uppercase leading-[0.82] tracking-[-0.035em] text-[#873B5A] transition-colors duration-300 group-hover:text-black group-active:text-black sm:flex sm:text-[21px] lg:text-[25px]" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
                   <span className="shazz-brand-enter-right">SHAZZ</span>
                   <span className="shazz-brand-enter-left">FASHION</span>
                 </span>
@@ -612,7 +611,7 @@ export default function StorefrontHeader() {
             </div>
 
             {/* Mobile controls: account, shopping bag and three-dot menu */}
-            <div className="flex shrink-0 items-center justify-end gap-1.5 lg:hidden">
+            <div className="flex shrink-0 items-center justify-end gap-0.5 sm:gap-1.5 lg:hidden">
               <button
                 type="button"
                 aria-label="Create account or sign in"
