@@ -520,8 +520,12 @@ export default function Page() {
 
     if (carousels.length === 0) return
 
-    const timers = carousels.map((carousel) =>
-      window.setInterval(() => {
+    const cleanupCarouselTimers = carousels.map((carousel) => {
+      let interval: number | undefined
+      let resumeTimeout: number | undefined
+      let pointerIsDown = false
+
+      const advanceCarousel = () => {
         const pageWidth = carousel.clientWidth
         const maxScrollLeft = carousel.scrollWidth - pageWidth
 
@@ -536,11 +540,70 @@ export default function Page() {
               : nextScrollLeft,
           behavior: "smooth",
         })
-      }, 3500)
-    )
+      }
+
+      const startAutoSlide = () => {
+        if (interval !== undefined) return
+        interval = window.setInterval(advanceCarousel, 3500)
+      }
+
+      const pauseAutoSlide = () => {
+        if (interval !== undefined) {
+          window.clearInterval(interval)
+          interval = undefined
+        }
+
+        if (resumeTimeout !== undefined) {
+          window.clearTimeout(resumeTimeout)
+          resumeTimeout = undefined
+        }
+      }
+
+      const resumeAutoSlide = () => {
+        if (resumeTimeout !== undefined) {
+          window.clearTimeout(resumeTimeout)
+        }
+
+        resumeTimeout = window.setTimeout(() => {
+          resumeTimeout = undefined
+          startAutoSlide()
+        }, 1800)
+      }
+
+      const handlePointerDown = () => {
+        pointerIsDown = true
+        pauseAutoSlide()
+      }
+
+      const handlePointerEnd = () => {
+        if (!pointerIsDown) return
+        pointerIsDown = false
+        resumeAutoSlide()
+      }
+
+      const handleWheel = () => {
+        pauseAutoSlide()
+        if (!pointerIsDown) resumeAutoSlide()
+      }
+
+      carousel.addEventListener("pointerdown", handlePointerDown, { passive: true })
+      carousel.addEventListener("wheel", handleWheel, { passive: true })
+      window.addEventListener("pointerup", handlePointerEnd, { passive: true })
+      window.addEventListener("pointercancel", handlePointerEnd, { passive: true })
+      startAutoSlide()
+
+      return () => {
+        if (interval !== undefined) window.clearInterval(interval)
+        if (resumeTimeout !== undefined) window.clearTimeout(resumeTimeout)
+        carousel.removeEventListener("pointerdown", handlePointerDown)
+        carousel.removeEventListener("wheel", handleWheel)
+        window.removeEventListener("pointerup", handlePointerEnd)
+        window.removeEventListener("pointercancel", handlePointerEnd)
+      }
+    })
 
     return () => {
-      timers.forEach((timer) => window.clearInterval(timer))
+      cleanupCarouselTimers.forEach((cleanup) => cleanup())
     }
   }, [categories.length, storeProducts.length, isScrolling])
 
