@@ -1215,7 +1215,7 @@ export default function Page() {
 
                       <div
                         data-shazz-category-carousel
-                        className="w-full overflow-x-auto"
+                        className="w-full overflow-x-auto overflow-y-hidden"
                         style={{ scrollbarWidth: "none" }}
                       >
                         <div className="flex">
