@@ -420,15 +420,15 @@ export default function StorefrontHeader() {
     <>
 
       <div className="sticky top-0 z-50">
-      <div className="flex h-10 w-full items-center justify-center gap-2 bg-[#873B5A] px-4 text-white">
+      <div className="hidden h-10 w-full items-center justify-center gap-2 bg-[#873B5A] px-4 text-white lg:flex">
         <PhoneCall size={17} strokeWidth={2.6} aria-hidden="true" />
         <span className="font-serif text-base font-extrabold tracking-[0.12em] sm:text-lg">
           01857337778
         </span>
       </div>
       <header className="relative z-40 border-b border-black/10 bg-white" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
-        <div className="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-[100px] sm:px-8 lg:px-12">
-          <div className="flex min-w-0 flex-1 items-center gap-3 lg:gap-5">
+        <div className="relative mx-auto flex h-[64px] max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-4 lg:h-[100px] lg:gap-3 lg:px-12">
+          <div className="flex min-w-0 flex-1 items-center gap-1 lg:gap-5">
             <button
               type="button"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
@@ -442,7 +442,7 @@ export default function StorefrontHeader() {
             <Link
               href="/"
               aria-label="SHAZZ Fashion home"
-              className="group -ml-3 flex shrink-0 items-center gap-1 sm:-ml-6 sm:gap-1 lg:-ml-10"
+              className="group absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 shrink-0 items-center gap-0.5 lg:static lg:-ml-10 lg:translate-x-0 lg:translate-y-0 lg:gap-1"
             >
               <video
                 src="/shazz-logo-animation.mp4"
@@ -467,10 +467,10 @@ export default function StorefrontHeader() {
                     }, 1500)
                   }
                 }}
-                className="shazz-logo-bounce h-[70px] w-[133px] object-contain mix-blend-multiply sm:h-[82px] sm:w-[156px] lg:h-[90px] lg:w-[171px]"
+                className="shazz-logo-bounce h-12 w-[91px] object-contain mix-blend-multiply lg:h-[90px] lg:w-[171px]"
               />
 
-              <span className="shazz-brand-text flex shrink-0 flex-col items-start justify-center gap-0 whitespace-nowrap text-[18px] font-bold uppercase leading-[0.82] tracking-[-0.035em] text-[#873B5A] transition-colors duration-300 group-hover:text-black group-active:text-black sm:text-[21px] lg:text-[25px]" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
+              <span className="shazz-brand-text flex shrink-0 flex-col items-start justify-center gap-0 whitespace-nowrap text-[11px] font-bold uppercase leading-[0.82] tracking-[-0.035em] text-[#873B5A] transition-colors duration-300 group-hover:text-black group-active:text-black sm:text-[12px] lg:text-[25px]" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
                 <span className="shazz-brand-enter-right">SHAZZ</span>
                 <span className="shazz-brand-enter-left">FASHION</span>
               </span>
@@ -539,7 +539,7 @@ export default function StorefrontHeader() {
             .shazz-brand-text:hover,
             .shazz-brand-text:active { color: #000000; }
           `}</style>
-          <div className="flex flex-1 items-center justify-end gap-1 sm:gap-2">
+          <div className="flex flex-1 flex-row-reverse items-center justify-start gap-1 lg:flex-row lg:justify-end lg:gap-2">
             <div className="relative hidden w-full max-w-[280px] lg:block">
               <label className="flex h-10 items-center gap-2 border border-[#873B5A] px-2 transition-colors focus-within:border-black">
                 <Search size={17} aria-hidden="true" className="text-[#873B5A]" />
@@ -570,7 +570,7 @@ export default function StorefrontHeader() {
               type="button"
               aria-label="Account"
               onClick={() => openPanel("account")}
-              className="rounded-full border border-[#873B5A] p-2 text-[#873B5A] transition hover:border-black hover:bg-black/5 hover:text-black"
+              className="hidden rounded-full border border-[#873B5A] p-2 text-[#873B5A] transition hover:border-black hover:bg-black/5 hover:text-black lg:block"
             >
               <UserRound size={21} strokeWidth={2.2} aria-hidden="true" />
             </button>
@@ -757,7 +757,7 @@ export default function StorefrontHeader() {
 
         </div>
         {mobileMenuOpen && (
-          <div className="absolute inset-x-0 top-full max-h-[calc(100vh-76px)] overflow-y-auto border-t border-black/10 bg-white px-5 pb-7 pt-5 shadow-lg lg:hidden">
+          <div className="absolute inset-x-0 top-full max-h-[calc(100vh-64px)] overflow-y-auto border-t border-black/10 bg-white px-5 pb-7 pt-5 shadow-lg lg:hidden">
             <nav aria-label="Mobile Main Navigation" className="mb-5 grid grid-cols-2 gap-x-4">
               <Link href="/" aria-label="Home" onClick={() => setMobileMenuOpen(false)} className="flex min-h-11 items-center gap-3 border-b border-[#873B5A]/20 px-2 text-sm font-bold uppercase tracking-[0.08em] text-[#873B5A] transition hover:text-black">
                 <House size={20} strokeWidth={2.2} aria-hidden="true" />

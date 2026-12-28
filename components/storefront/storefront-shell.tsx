@@ -1,13 +1,31 @@
 
 "use client"
 
-import type { ReactNode } from "react"
-import { useEffect, useState } from "react"
+import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react"
+import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import StorefrontHeader from "@/components/storefront/storefront-header"
 import StorefrontFooter from "@/components/storefront/storefront-footer"
 
-function CartFloatingButton({ mobileMenuOpen }: { mobileMenuOpen: boolean }) {
+type MobileHelpStyle = CSSProperties
+
+type MobileHelpDrag = {
+  pointerId: number
+  startX: number
+  startY: number
+  offsetX: number
+  offsetY: number
+  bounds: { left: number; right: number; top: number; bottom: number }
+  moved: boolean
+}
+
+function CartFloatingButton({
+  mobileMenuOpen,
+  mobileHelpStyle,
+}: {
+  mobileMenuOpen: boolean
+  mobileHelpStyle: MobileHelpStyle
+}) {
   const [cartCount, setCartCount] = useState(0)
 
   useEffect(() => {
@@ -63,6 +81,7 @@ function CartFloatingButton({ mobileMenuOpen }: { mobileMenuOpen: boolean }) {
           href="/cart"
           aria-label={`Shopping cart, ${cartCount} items`}
           className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] right-[6.5rem] z-[120] flex h-11 w-11 items-center justify-center rounded-full bg-[#E83E8C] text-white shadow-lg ring-2 ring-white transition-all duration-300 animate-in zoom-in lg:hidden"
+          style={mobileHelpStyle}
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle cx="9" cy="21" r="1" />
@@ -80,7 +99,13 @@ function CartFloatingButton({ mobileMenuOpen }: { mobileMenuOpen: boolean }) {
   )
 }
 
-function InstantAssistantFloatingButton({ mobileMenuOpen }: { mobileMenuOpen: boolean }) {
+function InstantAssistantFloatingButton({
+  mobileMenuOpen,
+  mobileHelpStyle,
+}: {
+  mobileMenuOpen: boolean
+  mobileHelpStyle: MobileHelpStyle
+}) {
   const [isOpen, setIsOpen] = useState(false)
   const [question, setQuestion] = useState("")
   const [isSending, setIsSending] = useState(false)
@@ -248,6 +273,7 @@ function InstantAssistantFloatingButton({ mobileMenuOpen }: { mobileMenuOpen: bo
           onClick={() => setIsOpen(true)}
           aria-label="Open Instant Assistant"
           className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] right-[3.5rem] z-[120] flex h-11 w-11 items-center justify-center rounded-full bg-[#E83E8C] text-white shadow-lg ring-2 ring-white transition-all duration-300 animate-in zoom-in lg:hidden"
+          style={mobileHelpStyle}
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" />
@@ -259,7 +285,13 @@ function InstantAssistantFloatingButton({ mobileMenuOpen }: { mobileMenuOpen: bo
   )
 }
 
-function WhatsAppFloatingButton({ mobileMenuOpen }: { mobileMenuOpen: boolean }) {
+function WhatsAppFloatingButton({
+  mobileMenuOpen,
+  mobileHelpStyle,
+}: {
+  mobileMenuOpen: boolean
+  mobileHelpStyle: MobileHelpStyle
+}) {
   const [isOpen, setIsOpen] = useState(false)
 
   const whatsappUrl =
@@ -340,6 +372,7 @@ function WhatsAppFloatingButton({ mobileMenuOpen }: { mobileMenuOpen: boolean })
           onClick={() => setIsOpen(true)}
           aria-label="Open WhatsApp contact"
           className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] right-[0.5rem] z-[120] flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg ring-2 ring-white transition-all duration-300 animate-in zoom-in lg:hidden"
+          style={mobileHelpStyle}
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.496.099-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.711.226 1.358.194 1.87.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.149-.272-.347-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c-.002-5.45 4.437-9.884 9.893-9.884 2.64.001 5.122 1.03 6.986 2.896a9.825 9.825 0 012.892 6.99c-.002 5.45-4.437 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.946L.057 24l6.304-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
@@ -353,6 +386,80 @@ function WhatsAppFloatingButton({ mobileMenuOpen }: { mobileMenuOpen: boolean })
 export default function StorefrontShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const [mobileHelpOpen, setMobileHelpOpen] = useState(false)
+  const [mobileHelpOffset, setMobileHelpOffset] = useState({ x: 0, y: 0 })
+  const [mobileHelpDragging, setMobileHelpDragging] = useState(false)
+  const dragRef = useRef<MobileHelpDrag | null>(null)
+  const suppressHelpClickRef = useRef(false)
+  const mobileHelpStyle: MobileHelpStyle = {
+    transform: `translate3d(${mobileHelpOffset.x}px, ${mobileHelpOffset.y}px, 0)`,
+    transitionProperty: mobileHelpDragging ? "none" : undefined,
+  }
+
+  function handleMobileHelpPointerDown(event: ReactPointerEvent<HTMLButtonElement>) {
+    if (!event.isPrimary || event.button !== 0) return
+
+    const rect = event.currentTarget.getBoundingClientRect()
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      offsetX: mobileHelpOffset.x,
+      offsetY: mobileHelpOffset.y,
+      bounds: {
+        left: rect.left - 92,
+        right: rect.right + 4,
+        top: rect.top - 64,
+        bottom: rect.bottom,
+      },
+      moved: false,
+    }
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  function handleMobileHelpPointerMove(event: ReactPointerEvent<HTMLButtonElement>) {
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+
+    const deltaX = event.clientX - drag.startX
+    const deltaY = event.clientY - drag.startY
+
+    if (!drag.moved && Math.hypot(deltaX, deltaY) > 6) {
+      drag.moved = true
+      setMobileHelpDragging(true)
+    }
+    if (!drag.moved) return
+
+    event.preventDefault()
+    const minX = 8 - drag.bounds.left
+    const maxX = window.innerWidth - 8 - drag.bounds.right
+    const minY = 8 - drag.bounds.top
+    const maxY = window.innerHeight - 8 - drag.bounds.bottom
+    const clampedX = Math.min(maxX, Math.max(minX, deltaX))
+    const clampedY = Math.min(maxY, Math.max(minY, deltaY))
+
+    setMobileHelpOffset({
+      x: drag.offsetX + clampedX,
+      y: drag.offsetY + clampedY,
+    })
+  }
+
+  function finishMobileHelpDrag(event: ReactPointerEvent<HTMLButtonElement>) {
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+
+    if (drag.moved) {
+      suppressHelpClickRef.current = true
+      window.setTimeout(() => {
+        suppressHelpClickRef.current = false
+      }, 0)
+    }
+
+    dragRef.current = null
+    setMobileHelpDragging(false)
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+  }
 
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return children
 
@@ -362,16 +469,28 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
       {children}
       <StorefrontFooter />
 
-      <CartFloatingButton mobileMenuOpen={mobileHelpOpen} />
-      <InstantAssistantFloatingButton mobileMenuOpen={mobileHelpOpen} />
-      <WhatsAppFloatingButton mobileMenuOpen={mobileHelpOpen} />
+      <CartFloatingButton mobileMenuOpen={mobileHelpOpen} mobileHelpStyle={mobileHelpStyle} />
+      <InstantAssistantFloatingButton mobileMenuOpen={mobileHelpOpen} mobileHelpStyle={mobileHelpStyle} />
+      <WhatsAppFloatingButton mobileMenuOpen={mobileHelpOpen} mobileHelpStyle={mobileHelpStyle} />
 
       <button
         type="button"
-        onClick={() => setMobileHelpOpen((current) => !current)}
+        onClick={(event) => {
+          if (suppressHelpClickRef.current) {
+            event.preventDefault()
+            return
+          }
+          setMobileHelpOpen((current) => !current)
+        }}
+        onPointerDown={handleMobileHelpPointerDown}
+        onPointerMove={handleMobileHelpPointerMove}
+        onPointerUp={finishMobileHelpDrag}
+        onPointerCancel={finishMobileHelpDrag}
+        onLostPointerCapture={finishMobileHelpDrag}
         aria-label={mobileHelpOpen ? "Close help menu" : "Open help menu"}
         aria-expanded={mobileHelpOpen}
-        className="fixed bottom-[calc(env(safe-area-inset-bottom)+1.5rem)] right-3 z-[130] flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-[#E83E8C] text-white shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-pink-300 lg:hidden"
+        className="fixed bottom-[calc(env(safe-area-inset-bottom)+1.5rem)] right-3 z-[130] flex h-11 w-11 touch-none select-none items-center justify-center rounded-full border-2 border-white bg-[#E83E8C] text-white shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-pink-300 lg:hidden"
+        style={mobileHelpStyle}
       >
         {mobileHelpOpen ? (
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
