@@ -2,10 +2,26 @@
 "use client"
 
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { usePathname } from "next/navigation"
 import StorefrontHeader from "@/components/storefront/storefront-header"
 import StorefrontFooter from "@/components/storefront/storefront-footer"
+
+const MOBILE_VIEWPORT_QUERY = "(max-width: 1023px)"
+
+function subscribeToMobileViewport(onChange: () => void) {
+  const mediaQuery = window.matchMedia(MOBILE_VIEWPORT_QUERY)
+  mediaQuery.addEventListener("change", onChange)
+  return () => mediaQuery.removeEventListener("change", onChange)
+}
+
+function getMobileViewportSnapshot() {
+  return window.matchMedia(MOBILE_VIEWPORT_QUERY).matches
+}
+
+function getServerViewportSnapshot() {
+  return false
+}
 
 type MobileHelpStyle = CSSProperties
 
@@ -385,7 +401,13 @@ function WhatsAppFloatingButton({
 
 export default function StorefrontShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
+  const isMobileViewport = useSyncExternalStore(
+    subscribeToMobileViewport,
+    getMobileViewportSnapshot,
+    getServerViewportSnapshot
+  )
   const [mobileHelpOpen, setMobileHelpOpen] = useState(false)
+  const [mobileFooterExpanded, setMobileFooterExpanded] = useState(false)
   const [mobileHelpOffset, setMobileHelpOffset] = useState({ x: 0, y: 0 })
   const [mobileHelpDragging, setMobileHelpDragging] = useState(false)
   const dragRef = useRef<MobileHelpDrag | null>(null)
@@ -467,7 +489,45 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
     <>
       <StorefrontHeader />
       {children}
-      <StorefrontFooter />
+      <div className="mx-auto w-full max-w-[1440px] px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+4rem)] lg:hidden">
+        <button
+          type="button"
+          aria-expanded={mobileFooterExpanded}
+          aria-controls="storefront-footer-content"
+          onClick={() => setMobileFooterExpanded((expanded) => !expanded)}
+          className="inline-flex min-h-11 min-w-[8.5rem] items-center justify-between gap-3 rounded-xl border border-[#873B5A]/20 bg-white px-4 py-2 text-sm font-semibold text-[#873B5A] shadow-sm transition-colors hover:bg-[#873B5A]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#873B5A] active:scale-[0.98]"
+        >
+          <span>{mobileFooterExpanded ? "Hide Footer" : "Show Footer"}</span>
+          <svg
+            viewBox="0 0 24 24"
+            className="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            {mobileFooterExpanded ? (
+              <path d="m6 15 6-6 6 6" />
+            ) : (
+              <path d="m6 9 6 6 6-6" />
+            )}
+          </svg>
+        </button>
+      </div>
+      <div
+        id="storefront-footer-content"
+        aria-hidden={isMobileViewport && !mobileFooterExpanded}
+        inert={isMobileViewport && !mobileFooterExpanded}
+        className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-in-out motion-reduce:transition-none lg:grid-rows-[1fr] ${
+          mobileFooterExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="min-h-0 overflow-hidden lg:overflow-visible">
+          <StorefrontFooter />
+        </div>
+      </div>
 
       <CartFloatingButton mobileMenuOpen={mobileHelpOpen} mobileHelpStyle={mobileHelpStyle} />
       <InstantAssistantFloatingButton mobileMenuOpen={mobileHelpOpen} mobileHelpStyle={mobileHelpStyle} />

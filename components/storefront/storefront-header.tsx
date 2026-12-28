@@ -427,7 +427,7 @@ export default function StorefrontHeader() {
         </span>
       </div>
       <header className="relative z-40 border-b border-black/10 bg-white" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
-        <div className="relative mx-auto flex h-[64px] max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-4 lg:h-[100px] lg:gap-3 lg:px-12">
+        <div className="relative mx-auto flex h-[60px] max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-4 lg:h-[100px] lg:gap-3 lg:px-12">
           <div className="flex min-w-0 flex-1 items-center gap-1 lg:gap-5">
             <button
               type="button"
@@ -757,7 +757,7 @@ export default function StorefrontHeader() {
 
         </div>
         {mobileMenuOpen && (
-          <div className="absolute inset-x-0 top-full max-h-[calc(100vh-64px)] overflow-y-auto border-t border-black/10 bg-white px-5 pb-7 pt-5 shadow-lg lg:hidden">
+          <div className="absolute inset-x-0 top-full max-h-[calc(100vh-60px)] overflow-y-auto border-t border-black/10 bg-white px-5 pb-7 pt-5 shadow-lg lg:hidden">
             <nav aria-label="Mobile Main Navigation" className="mb-5 grid grid-cols-2 gap-x-4">
               <Link href="/" aria-label="Home" onClick={() => setMobileMenuOpen(false)} className="flex min-h-11 items-center gap-3 border-b border-[#873B5A]/20 px-2 text-sm font-bold uppercase tracking-[0.08em] text-[#873B5A] transition hover:text-black">
                 <House size={20} strokeWidth={2.2} aria-hidden="true" />

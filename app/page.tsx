@@ -709,11 +709,11 @@ export default function Page() {
     )
 
     return (
-      <div key={product.id} className="min-w-0 bg-white">
+      <div key={product.id} className="flex min-w-0 flex-col bg-white md:block">
         {/* SHAZZ_PRODUCT_IMAGE_CARD_PINK_BORDER_V2 */}
-        <div className="group relative aspect-[3/4] overflow-hidden bg-white">
+        <div className="group relative aspect-[3/4] shrink-0 overflow-hidden rounded-2xl bg-white md:rounded-none">
           {product.is_featured && (
-            <span className="absolute left-3 top-3 z-10 bg-[#A8325A] px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-white">
+            <span className="absolute left-3 top-3 z-10 rounded-md bg-[#A8325A] px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-white md:rounded-none">
               Featured
             </span>
           )}
@@ -762,7 +762,7 @@ export default function Page() {
         </div>
 
         {/* SHAZZ_PRODUCT_INFO_NO_BOX_BOLD_SINGLE_LINE_V1 */}
-        <div className="mt-3 flex min-w-0 flex-col items-center justify-center gap-1.5 text-center">
+        <div className="mt-3 flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center md:flex-none md:justify-center">
           <Link
             prefetch={false}
             href={`/products/${product.slug}`}
@@ -802,7 +802,7 @@ export default function Page() {
           <button
             type="button"
             onClick={() => addCatalogueProductToCart(product)}
-            className="shazz-mobile-add-to-cart mt-2 w-full rounded-sm bg-[#A8325A] px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white shadow-sm transition-colors hover:bg-[#873B5A] active:scale-[0.98] md:hidden"
+            className="shazz-mobile-add-to-cart mt-auto inline-flex h-10 w-full shrink-0 items-center justify-center rounded-xl bg-[#A8325A] px-3 text-[10px] font-semibold uppercase leading-none tracking-[0.12em] text-white shadow-sm transition-colors hover:bg-[#873B5A] active:scale-[0.98] md:hidden"
           >
             Add to Cart
           </button>
@@ -819,7 +819,7 @@ export default function Page() {
           className="scroll-mt-32 -mt-3 order-2 border-y border-black/10 bg-white sm:mt-0 lg:order-2"
         >
           <div className="mx-auto max-w-[1440px] px-5 pt-0 pb-16 sm:px-8 sm:pt-3 sm:pb-20 lg:px-12 lg:pt-8">
-            <h2 className="mb-6 text-center font-serif text-xl tracking-[-0.025em] text-[#171313] sm:text-3xl">
+            <h2 className="mb-6 w-full max-w-full whitespace-normal text-center font-serif text-lg tracking-[-0.025em] text-[#171313] sm:text-3xl">
               Shop by Category
             </h2>
 
@@ -1067,12 +1067,12 @@ export default function Page() {
 
           {/* SHAZZ_HERO_TWO_WAY_SLIDE_V2 */}
           {heroImagesLoaded && heroImages.length > 1 && (
-            <div className="pointer-events-none absolute left-0 right-0 top-1/2 z-30 flex -translate-y-1/2 items-center justify-between px-3 sm:px-6">
+            <div className="pointer-events-none absolute left-0 right-0 top-[48%] z-30 flex -translate-y-1/2 items-center justify-between px-3 sm:top-1/2 sm:px-6">
               <button
                 type="button"
                 aria-label="Previous banner"
                 onClick={() => changeHero("previous")}
-                className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-white/85 text-black shadow-md transition hover:bg-white sm:h-10 sm:w-10"
+                className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/85 text-black shadow-md transition hover:bg-white sm:h-10 sm:w-10"
               >
                 <ChevronLeft size={19} aria-hidden="true" />
               </button>
@@ -1080,7 +1080,7 @@ export default function Page() {
                 type="button"
                 aria-label="Next banner"
                 onClick={() => changeHero("next")}
-                className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-white/85 text-black shadow-md transition hover:bg-white sm:h-10 sm:w-10"
+                className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/85 text-black shadow-md transition hover:bg-white sm:h-10 sm:w-10"
               >
                 <ChevronRight size={19} aria-hidden="true" />
               </button>
@@ -1223,7 +1223,7 @@ export default function Page() {
 
                       <div
                         data-shazz-category-carousel
-                        className="w-full overflow-x-auto overflow-y-hidden"
+                        className="w-full overscroll-x-contain overflow-x-auto overflow-y-hidden lg:overscroll-x-auto"
                         style={{ scrollbarWidth: "none" }}
                       >
                         <div className="flex">
