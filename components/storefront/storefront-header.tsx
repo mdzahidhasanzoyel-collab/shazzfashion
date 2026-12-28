@@ -467,10 +467,10 @@ export default function StorefrontHeader() {
                     }, 1500)
                   }
                 }}
-                className="shazz-logo-bounce h-12 w-[91px] object-contain mix-blend-multiply lg:h-[90px] lg:w-[171px]"
+                className="shazz-logo-bounce h-14 w-[106px] object-contain mix-blend-multiply lg:h-[90px] lg:w-[171px]"
               />
 
-              <span className="shazz-brand-text flex shrink-0 flex-col items-start justify-center gap-0 whitespace-nowrap text-[11px] font-bold uppercase leading-[0.82] tracking-[-0.035em] text-[#873B5A] transition-colors duration-300 group-hover:text-black group-active:text-black sm:text-[12px] lg:text-[25px]" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
+              <span className="shazz-brand-text hidden shrink-0 flex-col items-start justify-center gap-0 whitespace-nowrap text-[11px] font-bold uppercase leading-[0.82] tracking-[-0.035em] text-[#873B5A] transition-colors duration-300 group-hover:text-black group-active:text-black sm:text-[12px] lg:flex lg:text-[25px]" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
                 <span className="shazz-brand-enter-right">SHAZZ</span>
                 <span className="shazz-brand-enter-left">FASHION</span>
               </span>

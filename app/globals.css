@@ -248,3 +248,19 @@ html {
   font-family: "Caveat", "Segoe Script", cursive;
   font-weight: 600;
 }
+
+@keyframes shazzMobileCartFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .shazz-mobile-add-to-cart {
+    animation: shazzMobileCartFloat 2.6s ease-in-out infinite;
+  }
+}

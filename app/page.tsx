@@ -755,7 +755,7 @@ export default function Page() {
           <button
             type="button"
             onClick={() => addCatalogueProductToCart(product)}
-            className="absolute bottom-2 left-2 right-2 z-20 translate-y-2 border border-[#A8325A] bg-white px-1.5 py-0.5 text-[8px] font-medium leading-3 uppercase tracking-[0.04em] text-black opacity-100 shadow-sm transition duration-300 hover:bg-[#A8325A] hover:text-white sm:px-3 sm:py-3 sm:text-[10px] sm:tracking-[0.16em] md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100"
+            className="absolute bottom-2 left-2 right-2 z-20 hidden translate-y-2 border border-[#A8325A] bg-white px-1.5 py-0.5 text-[8px] font-medium leading-3 uppercase tracking-[0.04em] text-black opacity-100 shadow-sm transition duration-300 hover:bg-[#A8325A] hover:text-white sm:px-3 sm:py-3 sm:text-[10px] sm:tracking-[0.16em] md:block md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100"
           >
             Add to Cart
           </button>
@@ -798,6 +798,14 @@ export default function Page() {
                 </>
               )}
           </div>
+
+          <button
+            type="button"
+            onClick={() => addCatalogueProductToCart(product)}
+            className="shazz-mobile-add-to-cart mt-2 w-full rounded-sm bg-[#A8325A] px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white shadow-sm transition-colors hover:bg-[#873B5A] active:scale-[0.98] md:hidden"
+          >
+            Add to Cart
+          </button>
         </div>
       </div>
     )
@@ -811,7 +819,7 @@ export default function Page() {
           className="scroll-mt-32 -mt-3 order-2 border-y border-black/10 bg-white sm:mt-0 lg:order-2"
         >
           <div className="mx-auto max-w-[1440px] px-5 pt-0 pb-16 sm:px-8 sm:pt-3 sm:pb-20 lg:px-12 lg:pt-8">
-            <h2 className="mb-6 text-center font-serif text-2xl tracking-[-0.025em] text-[#171313] sm:text-3xl">
+            <h2 className="mb-6 text-center font-serif text-xl tracking-[-0.025em] text-[#171313] sm:text-3xl">
               Shop by Category
             </h2>
 
