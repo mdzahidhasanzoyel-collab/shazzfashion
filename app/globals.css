@@ -296,6 +296,79 @@ html {
 
   .shazz-mobile-footer {
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    background: #21151b;
+    color: #f9f4f6;
+  }
+
+  .shazz-mobile-footer > svg path {
+    stroke: #b97891;
+  }
+
+  .shazz-mobile-footer > div:first-of-type {
+    background: #21151b;
+    padding: 1rem 1rem 1.25rem;
+  }
+
+  .shazz-mobile-footer .shazz-footer-brand {
+    color: #fff;
+    font-family: var(--font-montserrat), sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+
+  .shazz-mobile-footer .shazz-footer-tagline {
+    color: #d9c8cf;
+    font-family: var(--font-montserrat), sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.015em;
+  }
+
+  .shazz-mobile-footer .shazz-footer-accordion {
+    min-height: 2.65rem;
+    border-color: rgba(217, 184, 199, 0.24);
+    color: #f9f4f6;
+    font-family: var(--font-montserrat), sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.13em;
+  }
+
+  .shazz-mobile-footer .shazz-footer-accordion span:last-child,
+  .shazz-mobile-footer .shazz-footer-item > span:last-child {
+    color: #d9a8bc;
+  }
+
+  .shazz-mobile-footer .shazz-footer-item {
+    min-height: 2.2rem;
+    color: #eee2e7;
+    font-family: var(--font-montserrat), sans-serif;
+    font-size: 0.68rem;
+  }
+
+  .shazz-mobile-footer .shazz-footer-item-content {
+    color: #cdbdc4;
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.68rem;
+  }
+
+  .shazz-mobile-footer .shazz-footer-payment-title {
+    color: #e8d5dd;
+    font-family: var(--font-montserrat), sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+  }
+
+  .shazz-mobile-footer .shazz-footer-payment {
+    min-height: 2rem;
+  }
+
+  .shazz-mobile-footer .shazz-footer-bottom {
+    min-height: 3.1rem;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    font-family: var(--font-montserrat), sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.015em;
   }
 
   .shazz-mobile-footer a,
