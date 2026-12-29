@@ -342,17 +342,17 @@ html {
 
 
 @keyframes shazzLoadingPulse {
-  0%, 100% { opacity: .48; transform: scale(.97); letter-spacing: .16em; }
-  50% { opacity: 1; transform: scale(1.04); letter-spacing: .24em; }
+  0%, 100% { opacity: .58; transform: scale(.96); filter: drop-shadow(0 5px 12px rgba(135, 59, 90, .10)); }
+  50% { opacity: 1; transform: scale(1.04); filter: drop-shadow(0 10px 22px rgba(135, 59, 90, .22)); }
 }
 
-.shazz-loading-word {
-  animation: shazzLoadingPulse 1.15s ease-in-out infinite;
-  text-shadow: 0 8px 28px rgba(135, 59, 90, .14);
+.shazz-loading-logo {
+  animation: shazzLoadingPulse 1.2s ease-in-out infinite;
+  transform-origin: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shazz-loading-word {
+  .shazz-loading-logo {
     animation: none;
     opacity: 1;
     transform: none;
