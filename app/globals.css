@@ -259,8 +259,29 @@ html {
   }
 }
 
+@keyframes shazzMobileProductPlusFloat {
+  0%,
+  82%,
+  100% {
+    translate: 0 0;
+  }
+  88% {
+    translate: 0 -3px;
+  }
+  94% {
+    translate: 0 0;
+  }
+  97% {
+    translate: 0 -1px;
+  }
+}
+
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .shazz-mobile-add-to-cart {
     animation: shazzMobileCartFloat 2.6s ease-in-out infinite;
+  }
+
+  .shazz-mobile-product-plus {
+    animation: shazzMobileProductPlusFloat 4.8s ease-in-out infinite;
   }
 }

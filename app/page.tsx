@@ -168,6 +168,15 @@ export default function Page() {
   const [subcategories, setSubcategories] = useState<StoreSubcategory[] | null>(null)
 
   const [storeProducts, setStoreProducts] = useState<StoreProduct[]>([])
+  const [productImageIndexes, setProductImageIndexes] = useState<
+    Record<string, number>
+  >({})
+  const productTouchStartRef = useRef<{
+    productId: string
+    x: number
+    y: number
+  } | null>(null)
+  const suppressProductLinkClickRef = useRef(false)
   // SHAZZ_HERO_IMAGE_STOREFRONT_V1
   const [heroImages, setHeroImages] = useState<ShazzHeroImage[]>([])
   const [heroImagesLoaded, setHeroImagesLoaded] = useState(false)
@@ -704,14 +713,44 @@ export default function Page() {
   }
 
   function renderCatalogueProductCard(product: StoreProduct) {
+    const productImages = Array.from(
+      new Set(
+        [product.image_url, ...(product.gallery_urls ?? [])].filter(
+          (url): url is string =>
+            typeof url === "string" && url.trim().length > 0
+        )
+      )
+    ).slice(0, 4)
+    const activeImageIndex = productImages.length
+      ? Math.min(productImageIndexes[product.id] ?? 0, productImages.length - 1)
+      : 0
+    const activeImage = productImages[activeImageIndex]
     const secondaryImage = product.gallery_urls?.find(
       (url) => Boolean(url) && url !== product.image_url
     )
 
+    function showPreviousImage() {
+      setProductImageIndexes((current) => ({
+        ...current,
+        [product.id]:
+          (activeImageIndex + productImages.length - 1) % productImages.length,
+      }))
+    }
+
+    function showNextImage() {
+      setProductImageIndexes((current) => ({
+        ...current,
+        [product.id]: (activeImageIndex + 1) % productImages.length,
+      }))
+    }
+
     return (
-      <div key={product.id} className="flex min-w-0 flex-col bg-white md:block">
+      <div
+        key={product.id}
+        className="flex h-full min-w-0 flex-col bg-white md:block md:h-auto"
+      >
         {/* SHAZZ_PRODUCT_IMAGE_CARD_PINK_BORDER_V2 */}
-        <div className="group relative aspect-[3/4] shrink-0 overflow-hidden rounded-2xl bg-white md:rounded-none">
+        <div className="group relative aspect-square shrink-0 overflow-hidden bg-white md:aspect-[3/4]">
           {product.is_featured && (
             <span className="absolute left-3 top-3 z-10 rounded-md bg-[#A8325A] px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-white md:rounded-none">
               Featured
@@ -721,7 +760,76 @@ export default function Page() {
           <Link
             prefetch={false}
             href={`/products/${product.slug}`}
-            className="absolute inset-0 z-0 block"
+            className="absolute inset-0 z-0 block md:hidden"
+            aria-label={`View ${product.name}`}
+            style={{ touchAction: "pan-y" }}
+            onTouchStart={(event) => {
+              const touch = event.touches[0]
+              if (!touch || productImages.length < 2) return
+
+              productTouchStartRef.current = {
+                productId: product.id,
+                x: touch.clientX,
+                y: touch.clientY,
+              }
+            }}
+            onTouchEnd={(event) => {
+              const start = productTouchStartRef.current
+              productTouchStartRef.current = null
+              if (!start || start.productId !== product.id) return
+
+              const touch = event.changedTouches[0]
+              if (!touch) return
+
+              const deltaX = touch.clientX - start.x
+              const deltaY = touch.clientY - start.y
+              if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+                return
+              }
+
+              if (deltaX < 0) {
+                showNextImage()
+              } else {
+                showPreviousImage()
+              }
+
+              suppressProductLinkClickRef.current = true
+              window.setTimeout(() => {
+                suppressProductLinkClickRef.current = false
+              }, 500)
+            }}
+            onTouchCancel={() => {
+              productTouchStartRef.current = null
+            }}
+            onClick={(event) => {
+              if (!suppressProductLinkClickRef.current) return
+              event.preventDefault()
+              event.stopPropagation()
+              suppressProductLinkClickRef.current = false
+            }}
+          >
+            {activeImage ? (
+              <img
+                src={activeImage}
+                alt={
+                  productImages.length > 1
+                    ? `${product.name}, image ${activeImageIndex + 1} of ${productImages.length}`
+                    : product.name
+                }
+                className="h-full w-full object-contain transition duration-300"
+                loading="lazy"
+              />
+            ) : (
+              <div className="flex h-full items-center justify-center text-[#756d6d]">
+                <Shirt size={30} strokeWidth={1.4} aria-hidden="true" />
+              </div>
+            )}
+          </Link>
+
+          <Link
+            prefetch={false}
+            href={`/products/${product.slug}`}
+            className="absolute inset-0 z-0 hidden md:block"
             aria-label={`View ${product.name}`}
           >
             {product.image_url ? (
@@ -759,38 +867,95 @@ export default function Page() {
           >
             Add to Cart
           </button>
+
+          <button
+            type="button"
+            aria-label={`Add ${product.name} to cart`}
+            onClick={(event) => {
+              event.preventDefault()
+              event.stopPropagation()
+              addCatalogueProductToCart(product)
+            }}
+            className="shazz-mobile-product-plus absolute bottom-1.5 right-1.5 z-20 grid h-7 w-7 place-items-center rounded-full border border-white/80 bg-white/95 text-[#873B5A] shadow-md transition active:scale-95 md:hidden"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-3.5 w-3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="flex h-5 items-center justify-center md:hidden">
+          {productImages.length > 1 && (
+            <div
+              role="group"
+              aria-label={`${product.name} image gallery`}
+              className="flex items-center justify-center gap-0.5"
+            >
+              {productImages.map((image, index) => (
+                <button
+                  key={`${product.id}-${image}`}
+                  type="button"
+                  aria-label={`Show ${product.name} image ${index + 1}`}
+                  aria-pressed={activeImageIndex === index}
+                  onClick={() =>
+                    setProductImageIndexes((current) => ({
+                      ...current,
+                      [product.id]: index,
+                    }))
+                  }
+                  className="grid h-5 w-5 place-items-center"
+                >
+                  <span
+                    className={`h-1.5 rounded-full transition-all ${
+                      activeImageIndex === index
+                        ? "w-3.5 bg-[#873B5A]"
+                        : "w-1.5 bg-[#873B5A]/30"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* SHAZZ_PRODUCT_INFO_NO_BOX_BOLD_SINGLE_LINE_V1 */}
-        <div className="mt-3 flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center md:flex-none md:justify-center">
+        <div className="mt-1 grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,46%)] items-start gap-x-1.5 text-left md:mt-3 md:flex md:flex-none md:flex-col md:items-center md:gap-1.5 md:text-center md:justify-center">
           <Link
             prefetch={false}
             href={`/products/${product.slug}`}
             title={product.name}
-            className="w-full truncate text-[13px] font-medium leading-5 text-[#000000] sm:text-lg"
+            className="min-w-0 w-full break-words text-[11px] font-medium leading-4 text-[#000000] sm:text-lg md:truncate md:leading-5"
           >
             {product.name}
           </Link>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center">
-            <span className="text-sm font-medium leading-5 text-[#000000] sm:text-xl">
+          <div className="flex min-w-0 flex-col items-end gap-y-0.5 text-right md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-x-2 md:gap-y-1 md:text-center">
+            <span className="whitespace-nowrap text-[12px] font-medium leading-4 text-[#000000] sm:text-xl sm:leading-5">
               {"\u09F3"}{Number(product.price).toLocaleString("en-BD")}
             </span>
 
             {product.compare_at_price != null &&
               product.compare_at_price > product.price && (
                 <>
-                  <span className="text-sm font-bold text-[#000000] line-through">
+                  <span className="whitespace-nowrap text-[10px] font-bold text-[#000000] line-through md:text-sm">
                     {"\u09F3"}{Number(product.compare_at_price).toLocaleString("en-BD")}
                   </span>
 
-                  <span className="text-sm font-extrabold text-[#000000]">
+                  <span className="whitespace-nowrap text-[9px] font-extrabold text-[#000000] md:text-sm">
                     {Math.round(
                       (1 - product.price / product.compare_at_price) * 100
                     )}% OFF
                   </span>
 
-                  <span className="text-sm font-extrabold text-[#000000]">
+                  <span className="text-[9px] font-extrabold text-[#000000] md:text-sm">
                     Save {"\u09F3"}{Number(
                       product.compare_at_price - product.price
                     ).toLocaleString("en-BD")}
@@ -799,13 +964,6 @@ export default function Page() {
               )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => addCatalogueProductToCart(product)}
-            className="shazz-mobile-add-to-cart mt-auto inline-flex h-10 w-full shrink-0 items-center justify-center rounded-xl bg-[#A8325A] px-3 text-[10px] font-semibold uppercase leading-none tracking-[0.12em] text-white shadow-sm transition-colors hover:bg-[#873B5A] active:scale-[0.98] md:hidden"
-          >
-            Add to Cart
-          </button>
         </div>
       </div>
     )
@@ -819,7 +977,7 @@ export default function Page() {
           className="scroll-mt-32 -mt-3 order-2 border-y border-black/10 bg-white sm:mt-0 lg:order-2"
         >
           <div className="mx-auto max-w-[1440px] px-5 pt-0 pb-16 sm:px-8 sm:pt-3 sm:pb-20 lg:px-12 lg:pt-8">
-            <h2 className="mb-6 w-full max-w-full whitespace-normal text-center font-serif text-lg tracking-[-0.025em] text-[#171313] sm:text-3xl">
+            <h2 className="mb-4 w-full max-w-full whitespace-normal text-center font-serif text-lg tracking-[-0.025em] text-[#171313] sm:mb-6 sm:text-3xl">
               Shop by Category
             </h2>
 
@@ -936,8 +1094,44 @@ export default function Page() {
               </button>
             </div>
 
-            {/* Existing mobile carousel */}
-            <div className="flex items-center gap-3 sm:gap-5 lg:hidden">
+            <div className="grid grid-cols-2 gap-3 sm:hidden">
+              {categories.map((category) => {
+                const Icon = category.icon
+
+                return (
+                  <button
+                    key={category.id ?? category.name}
+                    type="button"
+                    aria-pressed={activeCategory === category.name}
+                    onClick={() => chooseCategory(category.name)}
+                    className={`group relative aspect-square min-w-0 overflow-hidden border border-[#873B5A]/15 bg-[#f5e9eb] text-left transition-colors ${
+                      activeCategory === category.name
+                        ? "ring-2 ring-[#a75a68] ring-offset-2"
+                        : ""
+                    }`}
+                  >
+                    {category.image_url ? (
+                      <img
+                        src={category.image_url}
+                        alt=""
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span className="absolute inset-0 flex items-center justify-center text-[#873B5A]">
+                        <Icon size={34} strokeWidth={1.4} aria-hidden="true" />
+                      </span>
+                    )}
+                    <span className="absolute inset-x-0 bottom-0 flex min-h-10 items-center bg-white/90 px-3 py-2 font-serif text-xs leading-tight text-[#171313]">
+                      {category.name}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Existing tablet category carousel */}
+            <div className="hidden items-center gap-3 sm:flex sm:gap-5 lg:hidden">
               <button
                 type="button"
                 aria-label="Previous categories"

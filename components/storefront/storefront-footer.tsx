@@ -78,9 +78,9 @@ export default function StorefrontFooter() {
           strokeWidth="2"
         />
       </svg>
-      <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-3 px-5 pt-3 pb-1 sm:px-8 md:grid-cols-5 lg:px-12">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-x-6 gap-y-2 bg-[#fcfafb] px-4 pt-5 pb-4 sm:grid-cols-2 sm:gap-y-3 sm:bg-white sm:px-8 sm:pt-3 sm:pb-1 md:grid-cols-5 lg:px-12">
 
-        <div className="col-span-2 md:col-span-1">
+        <div className="col-span-1 sm:col-span-2 md:col-span-1">
           <Link href="/" aria-label="SHAZZ Fashion home">
             <Image
               src="/shazz-logo.jpg"
@@ -88,15 +88,15 @@ export default function StorefrontFooter() {
               width={600}
               height={225}
               quality={75}
-              className="h-[100px] w-[260px] -ml-2 -mt-2 object-contain object-left"
+              className="h-14 w-40 object-contain object-left sm:h-[100px] sm:w-[260px] sm:-ml-2 sm:-mt-2"
             />
           </Link>
 
-          <p className="mt-1 hidden text-base font-extrabold tracking-wide text-black sm:block">
+          <p className="mt-1 text-sm font-bold tracking-wide text-black sm:text-base sm:font-extrabold">
             {content.brand.name}
           </p>
 
-          <p className="mt-2 hidden whitespace-nowrap text-xs font-bold leading-6 text-black sm:block">
+          <p className="mt-1 max-w-[22rem] text-xs font-semibold leading-5 text-black sm:mt-2 sm:whitespace-nowrap sm:font-bold sm:leading-6">
             All types of clothing · Wholesale & Retail
           </p>
         </div>
@@ -200,7 +200,7 @@ export default function StorefrontFooter() {
           </div>
         ))}
 
-        <div className="col-span-2 flex justify-start md:col-span-5 md:justify-end">
+        <div className="col-span-1 flex justify-start sm:col-span-2 md:col-span-5 md:justify-end">
           <section
             aria-label="Accepted payment methods"
             className="w-full overflow-x-auto md:max-w-[760px] md:-mt-2"

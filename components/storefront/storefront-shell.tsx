@@ -96,7 +96,7 @@ function CartFloatingButton({
         <a
           href="/cart"
           aria-label={`Shopping cart, ${cartCount} items`}
-          className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] right-[6.5rem] z-[120] flex h-11 w-11 items-center justify-center rounded-full bg-[#E83E8C] text-white shadow-lg ring-2 ring-white transition-all duration-300 animate-in zoom-in lg:hidden"
+          className="fixed top-[calc(50%+1.875rem)] right-3 z-[120] flex h-11 w-11 items-center justify-center rounded-full bg-[#E83E8C] text-white shadow-lg ring-2 ring-white transition-all duration-300 animate-in zoom-in lg:hidden"
           style={mobileHelpStyle}
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -288,7 +288,7 @@ function InstantAssistantFloatingButton({
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Open Instant Assistant"
-          className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] right-[3.5rem] z-[120] flex h-11 w-11 items-center justify-center rounded-full bg-[#E83E8C] text-white shadow-lg ring-2 ring-white transition-all duration-300 animate-in zoom-in lg:hidden"
+          className="fixed top-[calc(50%-1.375rem)] right-3 z-[120] flex h-11 w-11 items-center justify-center rounded-full bg-[#E83E8C] text-white shadow-lg ring-2 ring-white transition-all duration-300 animate-in zoom-in lg:hidden"
           style={mobileHelpStyle}
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -387,7 +387,7 @@ function WhatsAppFloatingButton({
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Open WhatsApp contact"
-          className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] right-[0.5rem] z-[120] flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg ring-2 ring-white transition-all duration-300 animate-in zoom-in lg:hidden"
+          className="fixed top-[calc(50%-4.5rem)] right-3 z-[120] flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg ring-2 ring-white transition-all duration-300 animate-in zoom-in lg:hidden"
           style={mobileHelpStyle}
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
@@ -406,7 +406,7 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
     getMobileViewportSnapshot,
     getServerViewportSnapshot
   )
-  const [mobileHelpOpen, setMobileHelpOpen] = useState(false)
+  const [mobileHelpOpen, setMobileHelpOpen] = useState(true)
   const [mobileFooterExpanded, setMobileFooterExpanded] = useState(false)
   const [mobileHelpOffset, setMobileHelpOffset] = useState({ x: 0, y: 0 })
   const [mobileHelpDragging, setMobileHelpDragging] = useState(false)
