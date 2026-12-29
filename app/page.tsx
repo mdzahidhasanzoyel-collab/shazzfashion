@@ -163,6 +163,9 @@ export default function Page() {
   const isScrolling = usePauseAutoSlides(1800)
 
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
+  const [priceFilter, setPriceFilter] = useState("all")
+  const [colorFilter, setColorFilter] = useState("all")
+  const [storefrontDataLoaded, setStorefrontDataLoaded] = useState(false)
 
   const [categories, setCategories] = useState<StoreCategory[]>([])
   const [subcategories, setSubcategories] = useState<StoreSubcategory[] | null>(null)
@@ -292,7 +295,10 @@ export default function Page() {
     }
 
     async function loadStoreCategories() {
-      if (!supabase) return
+      if (!supabase) {
+        setStorefrontDataLoaded(true)
+        return
+      }
 
       try {
         const categoryPromise = supabase
@@ -375,8 +381,10 @@ export default function Page() {
         } else if (productResult.error) {
           console.error("Product loading failed:", productResult.error)
         }
+        setStorefrontDataLoaded(true)
       } catch (error) {
         console.error("Unable to load storefront categories:", error)
+        setStorefrontDataLoaded(true)
       }
     }
 
@@ -649,6 +657,22 @@ export default function Page() {
 
     return storeProducts.filter((product) => product.category_id === category.id)
   }, [activeCategory, categories, storeProducts])
+
+  const filteredCatalogueProducts = useMemo(() => {
+    return catalogueProducts.filter((product) => {
+      const priceMatches = priceFilter === "all"
+        || (priceFilter === "under-2000" && product.price < 2000)
+        || (priceFilter === "2000-5000" && product.price >= 2000 && product.price <= 5000)
+        || (priceFilter === "over-5000" && product.price > 5000)
+      const colorMatches = colorFilter === "all"
+        || (product.colors ?? []).some((color) => color.toLowerCase() === colorFilter.toLowerCase())
+      return priceMatches && colorMatches
+    })
+  }, [catalogueProducts, priceFilter, colorFilter])
+
+  const availableCatalogueColors = useMemo(() => {
+    return Array.from(new Set(catalogueProducts.flatMap((product) => product.colors ?? []).filter(Boolean))).sort((a, b) => a.localeCompare(b))
+  }, [catalogueProducts])
 
   function chooseCategory(name: string) {
     setActiveCategory(name)
@@ -971,6 +995,7 @@ export default function Page() {
 
   return (
     <main className="min-h-screen bg-white pb-20 text-[#171313] lg:pb-0">
+      {!storefrontDataLoaded && <div role="status" aria-live="polite" className="fixed inset-0 z-[200] flex items-center justify-center bg-white/95 backdrop-blur-sm lg:hidden"><span className="shazz-loading-word font-serif text-3xl font-black tracking-[0.2em] text-[#873B5A]">SHAZZ</span><span className="sr-only">Loading store</span></div>}
       <div className="flex flex-col">
         <section
           id="browse"
@@ -1370,15 +1395,35 @@ export default function Page() {
                 </button>
               </div>
 
-              {catalogueProducts.length > 0 ? (
+              <div className="mb-5 grid grid-cols-2 gap-2 rounded-xl border border-[#873B5A]/15 bg-[#fffafb] p-3 sm:flex sm:items-center">
+                <label className="flex min-w-0 flex-col gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#756d6d]">
+                  Price
+                  <select value={priceFilter} onChange={(event) => setPriceFilter(event.target.value)} className="h-10 w-full rounded-lg border border-black/10 bg-white px-2 text-xs font-medium normal-case tracking-normal text-[#171313] outline-none focus:border-[#873B5A] sm:min-w-40">
+                    <option value="all">All prices</option>
+                    <option value="under-2000">Under ৳2,000</option>
+                    <option value="2000-5000">৳2,000 – ৳5,000</option>
+                    <option value="over-5000">Over ৳5,000</option>
+                  </select>
+                </label>
+                <label className="flex min-w-0 flex-col gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#756d6d]">
+                  Color
+                  <select value={colorFilter} onChange={(event) => setColorFilter(event.target.value)} className="h-10 w-full rounded-lg border border-black/10 bg-white px-2 text-xs font-medium normal-case tracking-normal text-[#171313] outline-none focus:border-[#873B5A] sm:min-w-40">
+                    <option value="all">All colors</option>
+                    {availableCatalogueColors.map((color) => <option key={color} value={color}>{color}</option>)}
+                  </select>
+                </label>
+                {(priceFilter !== "all" || colorFilter !== "all") && <button type="button" onClick={() => { setPriceFilter("all"); setColorFilter("all") }} className="col-span-2 self-end text-left text-[10px] font-bold uppercase tracking-[0.12em] text-[#873B5A] underline underline-offset-4 sm:ml-auto sm:col-span-1">Clear filters</button>}
+              </div>
+
+              {filteredCatalogueProducts.length > 0 ? (
                 <div className="grid grid-cols-2 gap-x-1 gap-y-8 sm:grid-cols-3 sm:gap-x-3 lg:grid-cols-4 lg:gap-x-3">
-                  {catalogueProducts.map((product) =>
+                  {filteredCatalogueProducts.map((product) =>
                     renderCatalogueProductCard(product)
                   )}
                 </div>
               ) : (
                 <div className="flex min-h-[220px] items-center justify-center text-sm text-black/50">
-                  No products available in this category.
+                  {catalogueProducts.length > 0 ? "No products match these filters." : "No products available in this category."}
                 </div>
               )}
             </>
