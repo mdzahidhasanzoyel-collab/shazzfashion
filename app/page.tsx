@@ -207,7 +207,7 @@ export default function Page() {
     heroTransitionTimerRef.current = window.setTimeout(() => {
       setPreviousHeroIndex(null)
       heroTransitionTimerRef.current = undefined
-    }, 750)
+    }, 1200)
   }
 
   const [featuredCategoryStart, setFeaturedCategoryStart] = useState(0)
@@ -477,6 +477,13 @@ export default function Page() {
 
           if (cancelled) return
         }
+
+        // Warm the remaining hero images so mobile crossfades do not wait on network decoding.
+        freshImages.slice(1).forEach((hero) => {
+          const image = new window.Image()
+          image.decoding = "async"
+          image.src = hero.image_url
+        })
 
         setHeroImages(freshImages)
         setHeroImagesLoaded(true)
