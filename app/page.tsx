@@ -980,7 +980,7 @@ export default function Page() {
 
   return (
     <main className="min-h-screen bg-white pb-20 text-[#171313] lg:pb-0">
-      {!storefrontDataLoaded && <div role="status" aria-live="polite" className="fixed inset-0 z-[200] flex items-center justify-center bg-white/95 backdrop-blur-sm lg:hidden"><img src="/shazz-logo.jpg" alt="SHAZZ Fashion" className="shazz-loading-logo h-20 w-44 object-contain" /><span className="sr-only">Loading store</span></div>}
+      {!storefrontDataLoaded && <div role="status" aria-live="polite" className="fixed inset-0 z-[200] flex items-center justify-center bg-white/95 backdrop-blur-sm lg:hidden"><img src="/shazz-logo.jpg" alt="SHAZZ Fashion" className="shazz-loading-logo h-10 w-24 object-contain" /><span className="sr-only">Loading store</span></div>}
       <div className="flex flex-col">
         <section
           id="browse"
@@ -1117,7 +1117,7 @@ export default function Page() {
                     type="button"
                     aria-pressed={activeCategory === category.name}
                     onClick={() => chooseCategory(category.name)}
-                    className={`group relative flex aspect-square w-full min-w-0 flex-col items-stretch overflow-hidden border border-[#873B5A]/15 bg-white text-left transition-colors ${
+                    className={`shazz-mobile-category-card group relative flex aspect-square w-full min-w-0 flex-col items-stretch overflow-hidden border border-[#873B5A]/15 bg-white text-left transition-colors ${
                       activeCategory === category.name
                         ? "ring-2 ring-[#a75a68] ring-offset-2"
                         : ""
@@ -1126,9 +1126,15 @@ export default function Page() {
                     {category.image_url ? (
                       <img
                         src={category.image_url}
-                        alt=""
+                        alt={category.name}
                         loading="lazy"
-                        className="min-h-0 w-full flex-1 object-contain p-2"
+                        decoding="async"
+                        onLoad={(event) => event.currentTarget.parentElement?.classList.remove("shazz-image-loading")}
+                        onError={(event) => {
+                          event.currentTarget.style.display = "none"
+                          event.currentTarget.parentElement?.classList.add("shazz-image-failed")
+                        }}
+                        className="relative z-10 min-h-0 w-full flex-1 object-contain p-2"
                       />
                     ) : (
                       <span className="flex min-h-0 w-full flex-1 items-center justify-center text-[#873B5A]">

@@ -602,15 +602,6 @@ html {
     text-align: center;
   }
 
-  /* The brand mark stays visible behind any image until its source finishes loading. */
-  img {
-    background-color: #fff;
-    background-image: url("/shazz-logo.jpg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-  }
-
   .shazz-review-card {
     min-height: 0 !important;
     padding: 0 !important;
@@ -684,5 +675,66 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .shazz-mobile-loading-logo img {
     animation: none;
+  }
+}
+
+
+/* SHAZZ MOBILE LOADING AND CATEGORY IMAGE FINISHING */
+@media (max-width: 1023px) {
+  .shazz-app-shell[data-page-loading="true"] > header,
+  .shazz-app-shell[data-page-loading="true"] > footer {
+    display: none !important;
+  }
+
+  .shazz-app-shell .shazz-global-loading {
+    z-index: 9999;
+  }
+
+  .shazz-app-shell .shazz-global-loading .shazz-loading-logo {
+    width: 5rem !important;
+    height: 3rem !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .shazz-mobile-category-card {
+    border-radius: 0.9rem !important;
+    isolation: isolate;
+  }
+
+  .shazz-mobile-category-card.shazz-image-loading::before,
+  .shazz-mobile-category-card.shazz-image-failed::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 2.5rem;
+    z-index: 0;
+    background-image: url("/shazz-logo.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: min(68%, 230px) auto;
+    opacity: 0.12;
+    filter: blur(1.2px);
+    pointer-events: none;
+  }
+
+  .shazz-mobile-category-card.shazz-image-loading > img,
+  .shazz-mobile-category-card.shazz-image-failed > img {
+    background: transparent;
+  }
+
+  .shazz-mobile-category-card > span:last-child {
+    position: relative;
+    z-index: 2;
+    border-radius: 0 0 0.9rem 0.9rem;
+  }
+
+  #home {
+    border-radius: 1.35rem !important;
+    overflow: hidden;
+  }
+
+  #home > div[class*="inset-x-3"] {
+    border-radius: 1.35rem !important;
+    overflow: hidden;
   }
 }

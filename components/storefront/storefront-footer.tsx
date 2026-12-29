@@ -276,7 +276,7 @@ export default function StorefrontFooter() {
       <div className="shazz-footer-bottom flex w-full flex-col items-center justify-center gap-1 bg-[#873B5A] px-3 py-3 text-center text-[10px] font-semibold text-white sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4 sm:gap-y-1 sm:px-5 sm:py-2 sm:text-sm">
         <span className="w-full min-w-0 sm:w-auto">{copyright}</span>
         <a
-          href="/orvanta-technologies-preview.html#services"
+          href="https://orvantatechnologies.zoyelogy.net/"
           target="_blank"
           rel="noopener noreferrer"
           className="shazz-orvanta-credit ml-0 shrink-0 text-white transition-colors duration-200 hover:text-[#FFB6D5] sm:ml-auto"

@@ -510,7 +510,7 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return children
 
   return (
-    <>
+    <div className="shazz-app-shell" data-page-loading={pageLoading ? "true" : "false"}>
       <StorefrontHeader />
       {children}
       {pageLoading && (
@@ -574,6 +574,6 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
           </svg>
         )}
       </button>
-    </>
+    </div>
   )
 }
