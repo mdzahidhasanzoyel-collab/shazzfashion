@@ -774,7 +774,7 @@ export default function Page() {
         className="flex h-full min-w-0 flex-col bg-white md:block md:h-auto"
       >
         {/* SHAZZ_PRODUCT_IMAGE_CARD_PINK_BORDER_V2 */}
-        <div className="group relative aspect-square shrink-0 overflow-hidden bg-white md:aspect-[3/4]">
+        <div className="group relative aspect-[4/5] shrink-0 overflow-hidden bg-white md:aspect-[3/4]">
           {product.is_featured && (
             <span className="absolute left-3 top-3 z-10 rounded-md bg-[#A8325A] px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-white md:rounded-none">
               Featured
@@ -892,28 +892,6 @@ export default function Page() {
             Add to Cart
           </button>
 
-          <button
-            type="button"
-            aria-label={`Add ${product.name} to cart`}
-            onClick={(event) => {
-              event.preventDefault()
-              event.stopPropagation()
-              addCatalogueProductToCart(product)
-            }}
-            className="shazz-mobile-product-plus absolute bottom-1.5 right-1.5 z-20 grid h-6 w-6 place-items-center rounded-full border border-white/80 bg-white/95 text-[#873B5A] shadow-md transition active:scale-95 md:hidden"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-3.5 w-3.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </button>
         </div>
 
         <div className="flex h-5 items-center justify-center md:hidden">
@@ -1119,7 +1097,7 @@ export default function Page() {
               </button>
             </div>
 
-            <div className="flex flex-col gap-2 sm:hidden">
+            <div className="mx-auto flex max-w-[420px] flex-col gap-4 sm:hidden">
               {[...categories].sort((a, b) => {
                 const rank = (name: string) => /women/i.test(name) ? 0 : /men/i.test(name) ? 1 : /kids|children/i.test(name) ? 2 : 3
                 return rank(a.name) - rank(b.name)
@@ -1132,7 +1110,7 @@ export default function Page() {
                     type="button"
                     aria-pressed={activeCategory === category.name}
                     onClick={() => chooseCategory(category.name)}
-                    className={`group relative flex h-24 w-full min-w-0 items-center overflow-hidden rounded-xl border border-[#873B5A]/15 bg-[#f5e9eb] text-left transition-colors ${
+                    className={`group relative flex aspect-square w-full min-w-0 flex-col items-stretch overflow-hidden border border-[#873B5A]/15 bg-white text-left transition-colors ${
                       activeCategory === category.name
                         ? "ring-2 ring-[#a75a68] ring-offset-2"
                         : ""
@@ -1143,14 +1121,14 @@ export default function Page() {
                         src={category.image_url}
                         alt=""
                         loading="lazy"
-                        className="h-full w-24 shrink-0 object-cover"
+                        className="h-full w-full flex-1 object-contain p-2"
                       />
                     ) : (
-                      <span className="flex h-full w-24 shrink-0 items-center justify-center text-[#873B5A]">
+                      <span className="flex h-full w-full flex-1 items-center justify-center text-[#873B5A]">
                         <Icon size={34} strokeWidth={1.4} aria-hidden="true" />
                       </span>
                     )}
-                    <span className="flex min-h-10 min-w-0 flex-1 items-center bg-white px-4 py-2 font-serif text-sm font-medium leading-tight text-[#171313]">
+                    <span className="flex min-h-10 w-full items-center justify-center border-t border-[#873B5A]/10 bg-white px-3 py-2 text-center font-serif text-sm font-medium leading-tight text-[#171313]">
                       {category.name}
                     </span>
                   </button>
@@ -1416,7 +1394,7 @@ export default function Page() {
               </div>
 
               {filteredCatalogueProducts.length > 0 ? (
-                <div className="grid grid-cols-2 gap-x-1 gap-y-8 sm:grid-cols-3 sm:gap-x-3 lg:grid-cols-4 lg:gap-x-3">
+                <div className="grid grid-cols-2 gap-x-2 gap-y-8 sm:grid-cols-3 sm:gap-x-3 lg:grid-cols-4 lg:gap-x-3">
                   {filteredCatalogueProducts.map((product) =>
                     renderCatalogueProductCard(product)
                   )}
@@ -1449,15 +1427,15 @@ export default function Page() {
                       key={category.id}
                       className="mb-14 last:mb-0"
                     >
-                      <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-black/10 pb-4">
-                        <h3 className="font-serif text-2xl tracking-[-0.025em] sm:text-3xl">
+                      <div className="mb-3 flex flex-wrap items-end justify-between gap-2 border-b border-black/10 pb-2 sm:mb-6 sm:gap-3 sm:pb-4">
+                        <h3 className="font-serif text-sm font-semibold tracking-[-0.01em] sm:text-3xl">
                           {category.name}
                         </h3>
 
                         <button
                           type="button"
                           onClick={() => chooseCategory(category.name)}
-                          className="text-[10px] font-bold uppercase tracking-[0.14em] text-black underline underline-offset-4 transition hover:text-[#A8325A]"
+                          className="text-[9px] font-bold uppercase tracking-[0.1em] text-black underline underline-offset-4 transition hover:text-[#A8325A] sm:text-[10px] sm:tracking-[0.14em]"
                         >
                           View All
                         </button>
@@ -1476,7 +1454,7 @@ export default function Page() {
                                 key={`${category.id}-page-${pageIndex}`}
                                 className="w-full shrink-0"
                               >
-                                <div className="grid grid-cols-2 gap-x-1 sm:grid-cols-4 sm:gap-x-3">
+                                <div className="grid grid-cols-2 gap-x-2 sm:grid-cols-4 sm:gap-x-3">
                                   {categoryProducts
                                     .slice(pageIndex * 4, pageIndex * 4 + 4)
                                     .map((product) => renderCatalogueProductCard(product))}
