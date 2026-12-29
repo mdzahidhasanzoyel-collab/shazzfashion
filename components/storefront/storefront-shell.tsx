@@ -402,6 +402,33 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
   )
   const [mobileHelpOpen, setMobileHelpOpen] = useState(false)
   const [mobileFooterExpanded, setMobileFooterExpanded] = useState(false)
+  const [pageLoading, setPageLoading] = useState(true)
+
+  useEffect(() => {
+    let finished = false
+    let fallbackTimer: number | undefined
+    let readyTimer: number | undefined
+
+    const finishLoading = () => {
+      if (finished) return
+      finished = true
+      setPageLoading(false)
+    }
+
+    fallbackTimer = window.setTimeout(finishLoading, 10000)
+
+    if (document.readyState === "complete") {
+      readyTimer = window.setTimeout(finishLoading, 320)
+    } else {
+      window.addEventListener("load", finishLoading, { once: true })
+    }
+
+    return () => {
+      if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer)
+      if (readyTimer !== undefined) window.clearTimeout(readyTimer)
+      window.removeEventListener("load", finishLoading)
+    }
+  }, [pathname])
   const [mobileHelpOffset, setMobileHelpOffset] = useState({ x: 0, y: 0 })
   const [mobileHelpDragging, setMobileHelpDragging] = useState(false)
   const dragRef = useRef<MobileHelpDrag | null>(null)
@@ -487,6 +514,29 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
     <>
       <StorefrontHeader />
       {children}
+      {pageLoading && (
+        <div
+          role="status"
+          aria-live="polite"
+          aria-label="Loading SHAZZ Fashion"
+          className="shazz-global-loading fixed inset-0 z-[250] flex items-center justify-center bg-white lg:hidden"
+        >
+          <div className="flex flex-col items-center gap-3">
+            <img
+              src="/shazz-logo.jpg"
+              alt="SHAZZ Fashion"
+              className="shazz-loading-logo h-16 w-28 object-contain"
+              onError={(event) => {
+                event.currentTarget.style.display = "none"
+                const fallback = event.currentTarget.nextElementSibling
+                if (fallback instanceof HTMLElement) fallback.removeAttribute("hidden")
+              }}
+            />
+            <span hidden className="font-[var(--font-montserrat)] text-sm font-bold tracking-[0.2em] text-[#873B5A]">SHAZZ FASHION</span>
+            <span className="sr-only">Loading store</span>
+          </div>
+        </div>
+      )}
       <div className="mx-auto w-full max-w-[1440px] px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+4rem)] lg:hidden">
         <button
           type="button"
