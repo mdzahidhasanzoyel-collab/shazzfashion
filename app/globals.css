@@ -285,3 +285,57 @@ html {
     animation: shazzMobileProductPlusFloat 4.8s ease-in-out infinite;
   }
 }
+
+
+/* SHAZZ MOBILE STOREFRONT REFINEMENTS */
+@media (max-width: 639px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  #home {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    margin-inline: 0;
+  }
+
+  #home > div[class*="inset-x-3"] {
+    border-radius: 1.15rem;
+  }
+
+  #catalogue {
+    scroll-margin-top: 5rem;
+    padding: 1.5rem 0.85rem 3rem;
+  }
+
+  .shazz-mobile-product-plus {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .shazz-mobile-footer {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .shazz-mobile-footer a,
+  .shazz-mobile-footer button {
+    min-height: 2.5rem;
+  }
+
+  .shazz-mobile-footer section {
+    min-width: 0;
+  }
+
+  .shazz-mobile-footer h2,
+  .shazz-mobile-footer h3 {
+    line-height: 1.35;
+  }
+
+  .shazz-mobile-footer img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
