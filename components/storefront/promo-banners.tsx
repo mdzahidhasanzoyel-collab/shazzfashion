@@ -161,7 +161,7 @@ export default function PromoBanners({
   }
 
   return (
-    <section aria-label="Featured promotions" className="mb-8 w-full">
+    <section aria-label="Featured promotions" className="mb-8 hidden w-full sm:block">
       <div className="grid grid-cols-2 gap-2 sm:gap-4">
         {renderBanner("New Arrivals", newArrivals, newIndex)}
         {renderBanner("Trending Products", trending, trendingIndex)}
