@@ -986,7 +986,7 @@ export default function Page() {
           id="browse"
           className="scroll-mt-32 -mt-3 order-2 border-y border-black/10 bg-white sm:mt-0 lg:order-2"
         >
-          <div className="mx-auto max-w-[1440px] px-5 pt-0 pb-16 sm:px-8 sm:pt-3 sm:pb-20 lg:px-12 lg:pt-8">
+          <div className="mx-auto max-w-[1440px] px-5 pt-2 pb-16 sm:px-8 sm:pt-3 sm:pb-20 lg:px-12 lg:pt-8">
             <h2 className="mb-4 hidden w-full max-w-full whitespace-normal text-center font-serif text-lg tracking-[-0.025em] text-[#171313] sm:mb-6 sm:block sm:text-3xl">
               Shop by Category
             </h2>
