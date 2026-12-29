@@ -1121,10 +1121,10 @@ export default function Page() {
                         src={category.image_url}
                         alt=""
                         loading="lazy"
-                        className="h-full w-full flex-1 object-contain p-2"
+                        className="min-h-0 w-full flex-1 object-contain p-2"
                       />
                     ) : (
-                      <span className="flex h-full w-full flex-1 items-center justify-center text-[#873B5A]">
+                      <span className="flex min-h-0 w-full flex-1 items-center justify-center text-[#873B5A]">
                         <Icon size={34} strokeWidth={1.4} aria-hidden="true" />
                       </span>
                     )}
