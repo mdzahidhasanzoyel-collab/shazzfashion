@@ -159,7 +159,6 @@ export default function StorefrontHeader() {
   const [searchQuery, setSearchQuery] = useState("")
   const [searchOpen, setSearchOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [mobileCategoryPopupOpen, setMobileCategoryPopupOpen] = useState(false)
   const [activeMegaCategory, setActiveMegaCategory] = useState<string | null>(null)
   const [activePanel, setActivePanel] = useState<PanelName | null>(null)
   const [cartCount, setCartCount] = useState(0)
@@ -370,7 +369,6 @@ export default function StorefrontHeader() {
   }, [storeProducts, searchQuery])
 
   function chooseCategory(name: string) {
-  setMobileCategoryPopupOpen(false)
     setSearchQuery("")
     setSearchOpen(false)
     setMobileMenuOpen(false)
@@ -838,127 +836,7 @@ export default function StorefrontHeader() {
         )}
       </header>
       </div>
-      <nav
-        aria-label="Mobile navigation"
-        className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.5rem)] z-40 grid grid-cols-4 gap-1 rounded-2xl border border-[#5B172F]/80 bg-gradient-to-b from-white/70 via-white/40 to-white/25 px-1 py-2 shadow-[0_10px_28px_rgba(65,12,34,0.24),0_3px_7px_rgba(65,12,34,0.12),inset_0_2px_2px_rgba(255,255,255,0.9),inset_0_-2px_4px_rgba(91,23,47,0.12)] backdrop-blur-2xl lg:hidden"
-      >
-        <Link
-          href="/"
-          aria-label="Home"
-          className="group flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[#873B5A] transition-all duration-200 focus:bg-white/35 focus:outline-none focus:scale-[1.03] active:scale-95"
-        >
-          <span className="grid size-8 place-items-center rounded-full border border-white/70 bg-gradient-to-br from-white/95 via-white/65 to-[#ead2dc]/65 shadow-[0_3px_7px_rgba(91,23,47,0.16),inset_0_2px_3px_rgba(255,255,255,1),inset_0_-2px_3px_rgba(91,23,47,0.10)] transition-all duration-300 group-focus:scale-110 group-focus:border-[#873B5A]/50 group-focus:bg-white group-focus:shadow-[0_5px_14px_rgba(135,59,90,0.32),inset_0_2px_4px_rgba(255,255,255,1)]">
-            <House size={20} strokeWidth={2} aria-hidden="true" />
-          </span>
-          <span className="text-[9px] font-semibold">Home</span>
-        </Link>
-
-        <button
-  type="button"
-  aria-label="Category"
-  onClick={() => {
-    setMobileMenuOpen(false)
-    setMobileCategoryPopupOpen(true)
-  }}
-  className="flex flex-col items-center justify-center gap-1"
->
-  <Shirt size={21} strokeWidth={1.7} />
-  <span>Category</span>
-</button>
-
-        <button
-          type="button"
-          aria-label="My Account"
-          onClick={() => openPanel("account")}
-          className="group flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[#873B5A] transition-all duration-200 focus:bg-white/35 focus:outline-none focus:scale-[1.03] active:scale-95"
-        >
-          <span className="grid size-8 place-items-center rounded-full border border-white/70 bg-gradient-to-br from-white/95 via-white/65 to-[#ead2dc]/65 shadow-[0_3px_7px_rgba(91,23,47,0.16),inset_0_2px_3px_rgba(255,255,255,1),inset_0_-2px_3px_rgba(91,23,47,0.10)] transition-all duration-300 group-focus:scale-110 group-focus:border-[#873B5A]/50 group-focus:bg-white group-focus:shadow-[0_5px_14px_rgba(135,59,90,0.32),inset_0_2px_4px_rgba(255,255,255,1)]">
-            <UserRound size={20} strokeWidth={2} aria-hidden="true" />
-          </span>
-          <span className="text-[9px] font-semibold">My Account</span>
-        </button>
-
-        <button
-          type="button"
-          aria-label="Search"
-          onClick={() => {
-            setSearchOpen(true)
-            setMobileMenuOpen(true)
-          }}
-          className="group flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[#873B5A] transition-all duration-200 focus:bg-white/35 focus:outline-none focus:scale-[1.03] active:scale-95"
-        >
-          <span className="grid size-8 place-items-center rounded-full border border-white/70 bg-gradient-to-br from-white/95 via-white/65 to-[#ead2dc]/65 shadow-[0_3px_7px_rgba(91,23,47,0.16),inset_0_2px_3px_rgba(255,255,255,1),inset_0_-2px_3px_rgba(91,23,47,0.10)] transition-all duration-300 group-focus:scale-110 group-focus:border-[#873B5A]/50 group-focus:bg-white group-focus:shadow-[0_5px_14px_rgba(135,59,90,0.32),inset_0_2px_4px_rgba(255,255,255,1)]">
-            <Search size={20} strokeWidth={2} aria-hidden="true" />
-          </span>
-          <span className="text-[9px] font-semibold">Search</span>
-        </button>
-      </nav>
-      {mobileCategoryPopupOpen && (
-  <div
-    className="fixed inset-0 z-[120] flex items-end justify-center bg-black/50 p-3 sm:items-center"
-    onClick={() => setMobileCategoryPopupOpen(false)}
-  >
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="All categories"
-      className="max-h-[82vh] w-full max-w-xl overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl"
-      onClick={(event) => event.stopPropagation()}
-    >
-      <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
-        <h2 className="text-lg font-semibold text-[#E83E8C]">
-          Categories
-        </h2>
-
-        <button
-          type="button"
-          aria-label="Close categories"
-          onClick={() => setMobileCategoryPopupOpen(false)}
-          className="rounded-full p-2 text-gray-600 hover:bg-gray-100"
-        >
-          <X size={21} />
-        </button>
-      </div>
-
-      <div className="grid max-h-[68vh] grid-cols-3 gap-3 overflow-y-auto p-4">
-        {categories.map((category) => {
-          const Icon = category.icon
-
-          return (
-            <button
-              key={category.id ?? category.slug ?? category.name}
-              type="button"
-              onClick={() => chooseCategory(category.name)}
-              className="flex min-w-0 flex-col items-center gap-2 rounded-xl p-2 text-center transition-colors hover:bg-pink-50"
-            >
-              <span className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-full bg-[#f5e9eb]">
-                {category.image_url ? (
-                  <img
-                    src={category.image_url}
-                    alt={category.name}
-                    className="h-full w-full object-contain"
-                  />
-                ) : (
-                  <Icon
-                    size={34}
-                    strokeWidth={1.4}
-                    className="text-[#E83E8C]"
-                    aria-hidden="true"
-                  />
-                )}
-              </span>
-
-              <span className="line-clamp-2 text-xs font-medium text-gray-800">
-                {category.name}
-              </span>
-            </button>
-          )
-        })}
-      </div>
-    </div>
-  </div>
-)}
-{activePanel && (
+      {activePanel && (
         <div
           className="fixed inset-0 z-50 flex justify-end bg-black/35"
           onMouseDown={(event) => {
