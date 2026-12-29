@@ -1331,9 +1331,22 @@ export default function Page() {
                   }
 
                   @media (max-width: 639px) {
-                    .shazz-hero-slide-in,
+                    .shazz-hero-slide-in {
+                      animation: shazzHeroFadeIn 1100ms ease-in-out both;
+                    }
+
                     .shazz-hero-slide-out {
-                      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+                      animation: shazzHeroFadeOut 1100ms ease-in-out both;
+                    }
+
+                    @keyframes shazzHeroFadeIn {
+                      from { opacity: 0; }
+                      to { opacity: 1; }
+                    }
+
+                    @keyframes shazzHeroFadeOut {
+                      from { opacity: 1; }
+                      to { opacity: 0; }
                     }
                   }
                 `}</style>
