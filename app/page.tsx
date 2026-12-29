@@ -1117,7 +1117,7 @@ export default function Page() {
                     type="button"
                     aria-pressed={activeCategory === category.name}
                     onClick={() => chooseCategory(category.name)}
-                    className={`shazz-mobile-category-card group relative flex aspect-square w-full min-w-0 flex-col items-stretch overflow-hidden border border-[#873B5A]/15 bg-white text-left transition-colors ${
+                    className={`shazz-mobile-category-card ${category.image_url ? "shazz-image-loading" : ""} group relative flex aspect-square w-full min-w-0 flex-col items-stretch overflow-hidden border border-[#873B5A]/15 bg-white text-left transition-colors ${
                       activeCategory === category.name
                         ? "ring-2 ring-[#a75a68] ring-offset-2"
                         : ""
