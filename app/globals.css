@@ -738,3 +738,42 @@ html {
     overflow: hidden;
   }
 }
+
+
+/* Ensure the mobile copyright strip and Orvanta credit remain readable. */
+@media (max-width: 639px) {
+  .shazz-mobile-footer .shazz-footer-bottom {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.4rem !important;
+    min-height: 4rem;
+    padding: 0.7rem 0.75rem !important;
+    background: #873B5A !important;
+    color: #ffffff !important;
+  }
+
+  .shazz-mobile-footer .shazz-footer-bottom > span,
+  .shazz-mobile-footer .shazz-footer-bottom > a.shazz-orvanta-credit {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #ffffff !important;
+    font-size: 0.68rem !important;
+    line-height: 1.45 !important;
+    text-align: center !important;
+    white-space: normal;
+  }
+
+  .shazz-mobile-footer .shazz-footer-bottom > a.shazz-orvanta-credit {
+    text-decoration: none;
+    font-weight: 700 !important;
+  }
+
+  /* The persistent footer (including its small logo) must not flash during route loading. */
+  body:has(.shazz-mobile-loading-logo) .shazz-mobile-footer {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
