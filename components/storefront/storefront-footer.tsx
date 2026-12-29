@@ -88,7 +88,7 @@ export default function StorefrontFooter() {
               width={600}
               height={225}
               quality={75}
-              className="h-10 w-28 object-contain object-left sm:h-[100px] sm:w-[260px] sm:-ml-2 sm:-mt-2"
+              className="h-7 w-20 object-contain object-left sm:h-[100px] sm:w-[260px] sm:-ml-2 sm:-mt-2"
             />
           </Link>
 
@@ -250,14 +250,14 @@ export default function StorefrontFooter() {
                     .map((method) => (
                       <div
                         key={method.id}
-                        className="flex h-9 items-center gap-2 rounded-md border border-gray-200 bg-white px-2.5"
+                        className="shazz-footer-payment flex h-8 items-center gap-2 rounded-md border border-gray-200 bg-white px-2"
                         title={method.provider}
                       >
                         {method.logo_url ? (
                           <img
                             src={method.logo_url}
                             alt={`${method.provider} logo`}
-                            className="h-7 w-auto max-w-[76px] object-contain"
+                            className="h-6 w-auto max-w-[64px] object-contain"
                           />
                         ) : (
                           <span className="text-xs font-bold text-gray-700">
