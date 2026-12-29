@@ -109,7 +109,7 @@ export default function CustomerReviewsCarousel() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+      <div key={safePage} className="shazz-review-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
         {visibleReviews.map((review) => (
           <article
             key={review.id}
@@ -129,7 +129,7 @@ export default function CustomerReviewsCarousel() {
                 window.location.href = `/products/${review.product_slug}`
               }
             }}
-            className="flex min-w-0 flex-col rounded-xl border border-[#873B5A]/25 bg-[#FFF1F6] p-5 transition-colors duration-200 hover:border-[#873B5A]/70"
+            className="shazz-review-card flex min-w-0 flex-col rounded-xl border border-[#873B5A]/25 bg-[#FFF1F6] p-5 transition-colors duration-200 hover:border-[#873B5A]/70"
           >
             {review.product_image_url && (
               <div className="mb-4 flex w-full justify-center overflow-hidden rounded-lg bg-white">
