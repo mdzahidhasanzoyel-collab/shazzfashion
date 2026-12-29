@@ -163,6 +163,9 @@ export default function Page() {
   const isScrolling = usePauseAutoSlides(1800)
 
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
+  const [priceFilter, setPriceFilter] = useState("all")
+  const [colorFilter, setColorFilter] = useState("all")
+  const [storefrontDataLoaded, setStorefrontDataLoaded] = useState(false)
 
   const [categories, setCategories] = useState<StoreCategory[]>([])
   const [subcategories, setSubcategories] = useState<StoreSubcategory[] | null>(null)
@@ -292,7 +295,10 @@ export default function Page() {
     }
 
     async function loadStoreCategories() {
-      if (!supabase) return
+      if (!supabase) {
+        setStorefrontDataLoaded(true)
+        return
+      }
 
       try {
         const categoryPromise = supabase
@@ -375,8 +381,10 @@ export default function Page() {
         } else if (productResult.error) {
           console.error("Product loading failed:", productResult.error)
         }
+        setStorefrontDataLoaded(true)
       } catch (error) {
         console.error("Unable to load storefront categories:", error)
+        setStorefrontDataLoaded(true)
       }
     }
 
@@ -650,6 +658,22 @@ export default function Page() {
     return storeProducts.filter((product) => product.category_id === category.id)
   }, [activeCategory, categories, storeProducts])
 
+  const filteredCatalogueProducts = useMemo(() => {
+    return catalogueProducts.filter((product) => {
+      const priceMatches = priceFilter === "all"
+        || (priceFilter === "under-2000" && product.price < 2000)
+        || (priceFilter === "2000-5000" && product.price >= 2000 && product.price <= 5000)
+        || (priceFilter === "over-5000" && product.price > 5000)
+      const colorMatches = colorFilter === "all"
+        || (product.colors ?? []).some((color) => color.toLowerCase() === colorFilter.toLowerCase())
+      return priceMatches && colorMatches
+    })
+  }, [catalogueProducts, priceFilter, colorFilter])
+
+  const availableCatalogueColors = useMemo(() => {
+    return Array.from(new Set(catalogueProducts.flatMap((product) => product.colors ?? []).filter(Boolean))).sort((a, b) => a.localeCompare(b))
+  }, [catalogueProducts])
+
   function chooseCategory(name: string) {
     setActiveCategory(name)
     document.getElementById("catalogue")?.scrollIntoView({ behavior: "smooth" })
@@ -876,7 +900,7 @@ export default function Page() {
               event.stopPropagation()
               addCatalogueProductToCart(product)
             }}
-            className="shazz-mobile-product-plus absolute bottom-1.5 right-1.5 z-20 grid h-7 w-7 place-items-center rounded-full border border-white/80 bg-white/95 text-[#873B5A] shadow-md transition active:scale-95 md:hidden"
+            className="shazz-mobile-product-plus absolute bottom-1.5 right-1.5 z-20 grid h-6 w-6 place-items-center rounded-full border border-white/80 bg-white/95 text-[#873B5A] shadow-md transition active:scale-95 md:hidden"
           >
             <svg
               viewBox="0 0 24 24"
@@ -897,27 +921,27 @@ export default function Page() {
             <div
               role="group"
               aria-label={`${product.name} image gallery`}
-              className="flex items-center justify-center gap-0.5"
+              className="flex items-center justify-center gap-1"
             >
-              {productImages.map((image, index) => (
+              {Array.from({ length: 4 }, (_, indicatorIndex) => (
                 <button
-                  key={`${product.id}-${image}`}
+                  key={`${product.id}-indicator-${indicatorIndex}`}
                   type="button"
-                  aria-label={`Show ${product.name} image ${index + 1}`}
-                  aria-pressed={activeImageIndex === index}
+                  aria-label={`Show ${product.name} image ${Math.min(indicatorIndex, productImages.length - 1) + 1}`}
+                  aria-pressed={Math.min(activeImageIndex, 3) === indicatorIndex}
                   onClick={() =>
                     setProductImageIndexes((current) => ({
                       ...current,
-                      [product.id]: index,
+                      [product.id]: Math.min(indicatorIndex, productImages.length - 1),
                     }))
                   }
-                  className="grid h-5 w-5 place-items-center"
+                  className="grid h-4 w-5 place-items-center"
                 >
                   <span
-                    className={`h-1.5 rounded-full transition-all ${
-                      activeImageIndex === index
-                        ? "w-3.5 bg-[#873B5A]"
-                        : "w-1.5 bg-[#873B5A]/30"
+                    className={`h-[2px] rounded-full transition-all ${
+                      Math.min(activeImageIndex, 3) === indicatorIndex
+                        ? "w-5 bg-[#873B5A]"
+                        : "w-3 bg-[#873B5A]/30"
                     }`}
                   />
                 </button>
@@ -971,13 +995,14 @@ export default function Page() {
 
   return (
     <main className="min-h-screen bg-white pb-20 text-[#171313] lg:pb-0">
+      {!storefrontDataLoaded && <div role="status" aria-live="polite" className="fixed inset-0 z-[200] flex items-center justify-center bg-white/95 backdrop-blur-sm lg:hidden"><img src="/shazz-logo.jpg" alt="SHAZZ Fashion" className="shazz-loading-logo h-20 w-44 object-contain" /><span className="sr-only">Loading store</span></div>}
       <div className="flex flex-col">
         <section
           id="browse"
           className="scroll-mt-32 -mt-3 order-2 border-y border-black/10 bg-white sm:mt-0 lg:order-2"
         >
           <div className="mx-auto max-w-[1440px] px-5 pt-0 pb-16 sm:px-8 sm:pt-3 sm:pb-20 lg:px-12 lg:pt-8">
-            <h2 className="mb-4 w-full max-w-full whitespace-normal text-center font-serif text-lg tracking-[-0.025em] text-[#171313] sm:mb-6 sm:text-3xl">
+            <h2 className="mb-4 hidden w-full max-w-full whitespace-normal text-center font-serif text-lg tracking-[-0.025em] text-[#171313] sm:mb-6 sm:block sm:text-3xl">
               Shop by Category
             </h2>
 
@@ -1094,8 +1119,11 @@ export default function Page() {
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:hidden">
-              {categories.map((category) => {
+            <div className="flex flex-col gap-2 sm:hidden">
+              {[...categories].sort((a, b) => {
+                const rank = (name: string) => /women/i.test(name) ? 0 : /men/i.test(name) ? 1 : /kids|children/i.test(name) ? 2 : 3
+                return rank(a.name) - rank(b.name)
+              }).map((category) => {
                 const Icon = category.icon
 
                 return (
@@ -1104,7 +1132,7 @@ export default function Page() {
                     type="button"
                     aria-pressed={activeCategory === category.name}
                     onClick={() => chooseCategory(category.name)}
-                    className={`group relative aspect-square min-w-0 overflow-hidden border border-[#873B5A]/15 bg-[#f5e9eb] text-left transition-colors ${
+                    className={`group relative flex h-24 w-full min-w-0 items-center overflow-hidden rounded-xl border border-[#873B5A]/15 bg-[#f5e9eb] text-left transition-colors ${
                       activeCategory === category.name
                         ? "ring-2 ring-[#a75a68] ring-offset-2"
                         : ""
@@ -1115,14 +1143,14 @@ export default function Page() {
                         src={category.image_url}
                         alt=""
                         loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover"
+                        className="h-full w-24 shrink-0 object-cover"
                       />
                     ) : (
-                      <span className="absolute inset-0 flex items-center justify-center text-[#873B5A]">
+                      <span className="flex h-full w-24 shrink-0 items-center justify-center text-[#873B5A]">
                         <Icon size={34} strokeWidth={1.4} aria-hidden="true" />
                       </span>
                     )}
-                    <span className="absolute inset-x-0 bottom-0 flex min-h-10 items-center bg-white/90 px-3 py-2 font-serif text-xs leading-tight text-[#171313]">
+                    <span className="flex min-h-10 min-w-0 flex-1 items-center bg-white px-4 py-2 font-serif text-sm font-medium leading-tight text-[#171313]">
                       {category.name}
                     </span>
                   </button>
@@ -1239,7 +1267,7 @@ export default function Page() {
 
         <section
           id="home"
-          className="relative isolate order-1 flex min-h-[250px] w-full items-center overflow-hidden sm:min-h-[620px] lg:order-1 lg:min-h-[680px]"
+          className="relative isolate order-1 flex min-h-[210px] w-full items-center overflow-hidden sm:min-h-[620px] lg:order-1 lg:min-h-[680px]"
         >
           <div className="absolute bottom-24 left-1/2 z-20 hidden w-full max-w-[1440px] -translate-x-1/2 px-5 sm:bottom-8 sm:block sm:px-8 lg:px-12">
             <div className="flex flex-wrap items-center justify-center gap-3">
@@ -1367,15 +1395,35 @@ export default function Page() {
                 </button>
               </div>
 
-              {catalogueProducts.length > 0 ? (
+              <div className="mb-5 grid grid-cols-2 gap-2 rounded-xl border border-[#873B5A]/15 bg-[#fffafb] p-3 sm:flex sm:items-center">
+                <label className="flex min-w-0 flex-col gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#756d6d]">
+                  Price
+                  <select value={priceFilter} onChange={(event) => setPriceFilter(event.target.value)} className="h-10 w-full rounded-lg border border-black/10 bg-white px-2 text-xs font-medium normal-case tracking-normal text-[#171313] outline-none focus:border-[#873B5A] sm:min-w-40">
+                    <option value="all">All prices</option>
+                    <option value="under-2000">Under ৳2,000</option>
+                    <option value="2000-5000">৳2,000 – ৳5,000</option>
+                    <option value="over-5000">Over ৳5,000</option>
+                  </select>
+                </label>
+                <label className="flex min-w-0 flex-col gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#756d6d]">
+                  Color
+                  <select value={colorFilter} onChange={(event) => setColorFilter(event.target.value)} className="h-10 w-full rounded-lg border border-black/10 bg-white px-2 text-xs font-medium normal-case tracking-normal text-[#171313] outline-none focus:border-[#873B5A] sm:min-w-40">
+                    <option value="all">All colors</option>
+                    {availableCatalogueColors.map((color) => <option key={color} value={color}>{color}</option>)}
+                  </select>
+                </label>
+                {(priceFilter !== "all" || colorFilter !== "all") && <button type="button" onClick={() => { setPriceFilter("all"); setColorFilter("all") }} className="col-span-2 self-end text-left text-[10px] font-bold uppercase tracking-[0.12em] text-[#873B5A] underline underline-offset-4 sm:ml-auto sm:col-span-1">Clear filters</button>}
+              </div>
+
+              {filteredCatalogueProducts.length > 0 ? (
                 <div className="grid grid-cols-2 gap-x-1 gap-y-8 sm:grid-cols-3 sm:gap-x-3 lg:grid-cols-4 lg:gap-x-3">
-                  {catalogueProducts.map((product) =>
+                  {filteredCatalogueProducts.map((product) =>
                     renderCatalogueProductCard(product)
                   )}
                 </div>
               ) : (
                 <div className="flex min-h-[220px] items-center justify-center text-sm text-black/50">
-                  No products available in this category.
+                  {catalogueProducts.length > 0 ? "No products match these filters." : "No products available in this category."}
                 </div>
               )}
             </>

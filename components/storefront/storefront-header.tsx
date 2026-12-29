@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowRight, Baby, ChevronRight, Heart, Headset, House, Images, Info, Menu, Package, PhoneCall, Search, Shirt, ShoppingBag, Sparkles, Store, UserRound, X } from "lucide-react"
+import { ArrowRight, Baby, ChevronRight, Heart, Headset, House, Images, Info, Package, PhoneCall, Search, Shirt, ShoppingBag, Sparkles, Store, UserRound, X } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 const defaultCategories = [
   { name: "New Arrivals", icon: Sparkles, tone: "rose" },
@@ -364,6 +364,10 @@ export default function StorefrontHeader() {
     const query = searchQuery.trim().toLowerCase()
     return query ? categories.filter((category) => category.name.toLowerCase().includes(query)) : []
   }, [categories, searchQuery])
+  const matchingProducts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase()
+    return query ? storeProducts.filter((product) => product.name.toLowerCase().includes(query)).slice(0, 6) : []
+  }, [storeProducts, searchQuery])
 
   function chooseCategory(name: string) {
   setMobileCategoryPopupOpen(false)
@@ -434,15 +438,15 @@ export default function StorefrontHeader() {
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((open) => !open)}
-              className="shrink-0 rounded-full p-2 text-[#873B5A] transition hover:bg-black/5 hover:text-black lg:hidden"
+              className="absolute right-[5.5rem] top-1/2 z-10 -translate-y-1/2 rounded-full p-2 text-[#873B5A] transition hover:bg-black/5 hover:text-black lg:hidden"
             >
-              {mobileMenuOpen ? <X size={22} strokeWidth={2.6} /> : <Menu size={22} strokeWidth={2.6} />}
+              {mobileMenuOpen ? <X size={22} strokeWidth={2.6} /> : <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M3 6h18M6 12h12M3 18h18" /></svg>}
             </button>
 
             <Link
               href="/"
               aria-label="SHAZZ Fashion home"
-              className="group absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 shrink-0 items-center gap-0.5 lg:static lg:-ml-10 lg:translate-x-0 lg:translate-y-0 lg:gap-1"
+              className="group absolute left-3 top-1/2 flex -translate-y-1/2 shrink-0 items-center gap-0.5 lg:static lg:-ml-10 lg:translate-x-0 lg:translate-y-0 lg:gap-1"
             >
               <video
                 src="/shazz-logo-animation.mp4"
@@ -467,10 +471,10 @@ export default function StorefrontHeader() {
                     }, 1500)
                   }
                 }}
-                className="shazz-logo-bounce h-14 w-[106px] object-contain mix-blend-multiply lg:h-[90px] lg:w-[171px]"
+                className="shazz-logo-bounce hidden h-14 w-[106px] object-contain mix-blend-multiply lg:block lg:h-[90px] lg:w-[171px]"
               />
 
-              <span className="shazz-brand-text hidden shrink-0 flex-col items-start justify-center gap-0 whitespace-nowrap text-[11px] font-bold uppercase leading-[0.82] tracking-[-0.035em] text-[#873B5A] transition-colors duration-300 group-hover:text-black group-active:text-black sm:text-[12px] lg:flex lg:text-[25px]" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
+              <span className="shazz-brand-text flex shrink-0 flex-col items-start justify-center gap-0 whitespace-nowrap text-[16px] font-extrabold uppercase leading-[0.82] tracking-[-0.04em] text-[#873B5A] transition-colors duration-300 group-hover:text-black group-active:text-black lg:text-[25px]" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
                 <span className="shazz-brand-enter-right">SHAZZ</span>
                 <span className="shazz-brand-enter-left">FASHION</span>
               </span>
@@ -540,7 +544,8 @@ export default function StorefrontHeader() {
             .shazz-brand-text:active { color: #000000; }
           `}</style>
           <div className="flex flex-1 flex-row-reverse items-center justify-start gap-1 lg:flex-row lg:justify-end lg:gap-2">
-            <div className="relative hidden w-full max-w-[280px] lg:block">
+            <button type="button" aria-label={searchOpen ? "Close search" : "Open product search"} onClick={() => setSearchOpen((open) => !open)} className="absolute right-12 top-1/2 z-10 -translate-y-1/2 rounded-full p-2 text-[#873B5A] hover:bg-black/5 lg:hidden"><Search size={20} strokeWidth={2.2} /></button>
+            <div className={searchOpen ? "absolute left-3 right-3 top-[calc(100%+8px)] z-50 block w-auto max-w-none lg:static lg:w-full lg:max-w-[280px]" : "hidden w-full max-w-[280px] lg:block"}>
               <label className="flex h-10 items-center gap-2 border border-[#873B5A] px-2 transition-colors focus-within:border-black">
                 <Search size={17} aria-hidden="true" className="text-[#873B5A]" />
                 <input
@@ -554,16 +559,19 @@ export default function StorefrontHeader() {
                   onKeyDown={(event) => {
                     if (event.key === "Escape") setSearchOpen(false)
                   }}
-                  placeholder="Search categories"
-                  aria-label="Search categories"
+                  placeholder="Search products or categories"
+                  aria-label="Search products or categories"
                   className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#873B5A] outline-none placeholder:text-[#873B5A]/70 focus:placeholder:text-black"
                 />
               </label>
               {searchOpen && searchQuery.trim() && (
-                <SearchResults
-                  results={matchingCategories}
-                  onChoose={chooseCategory}
-                />
+                <div className="z-50 mt-2 max-h-[60vh] overflow-y-auto border border-black/10 bg-white p-2 shadow-xl lg:absolute lg:left-0 lg:right-0 lg:mt-1">
+                  {matchingProducts.length > 0 && <p className="px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#817777]">Products</p>}
+                  {matchingProducts.map((product) => <Link key={product.id} href={`/products/${product.slug}`} onClick={() => { setSearchOpen(false); setSearchQuery("") }} className="flex w-full items-center justify-between px-3 py-3 text-left text-sm hover:bg-[#fcf7f6]">{product.name}<span className="ml-3 shrink-0 text-xs text-[#873B5A]">৳{Number(product.price).toLocaleString("en-BD")}</span></Link>)}
+                  {matchingCategories.length > 0 && <p className="px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#817777]">Categories</p>}
+                  {matchingCategories.map((category) => <button key={category.name} type="button" onClick={() => chooseCategory(category.name)} className="flex w-full items-center justify-between px-3 py-3 text-left text-sm hover:bg-[#fcf7f6]">{category.name}<ChevronRight size={15} /></button>)}
+                  {matchingProducts.length === 0 && matchingCategories.length === 0 && <p className="px-3 py-4 text-xs text-[#756d6d]">No matching products found.</p>}
+                </div>
               )}
             </div>
             <button
@@ -578,7 +586,7 @@ export default function StorefrontHeader() {
               type="button"
               aria-label="Wishlist"
               onClick={() => openPanel("wishlist")}
-              className="rounded-full border border-[#873B5A] p-2 text-[#873B5A] transition hover:border-black hover:bg-black/5 hover:text-black"
+              className="hidden rounded-full border border-[#873B5A] p-2 text-[#873B5A] transition hover:border-black hover:bg-black/5 hover:text-black lg:block"
             >
               <Heart size={21} strokeWidth={2.6} />
             </button>
@@ -987,37 +995,5 @@ export default function StorefrontHeader() {
         </div>
       )}
     </>
-  )
-}
-function SearchResults({
-  results,
-  onChoose,
-}: {
-  results: StoreCategory[]
-  onChoose: (name: string) => void
-}) {
-  return (
-    <div className="z-50 mt-2 border border-black/10 bg-white p-2 shadow-xl lg:absolute lg:left-0 lg:right-0 lg:mt-1">
-      <p className="px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#817777]">
-        Matching categories
-      </p>
-      {results.length ? (
-        results.map((category) => (
-          <button
-            key={category.name}
-            type="button"
-            onClick={() => onChoose(category.name)}
-            className="flex w-full items-center justify-between px-3 py-3 text-left text-sm transition hover:bg-[#fcf7f6]"
-          >
-            {category.name.replace(/\s+fashion$/i, "")}
-            <ChevronRight size={15} aria-hidden="true" />
-          </button>
-        ))
-      ) : (
-        <p className="px-3 py-4 text-xs leading-5 text-[#756d6d]">
-          No matching category found.
-        </p>
-      )}
-    </div>
   )
 }

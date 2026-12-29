@@ -32,6 +32,8 @@ export type ProductDetailsData = {
   gallery_urls: string[] | null
   category_id: string
   subcategory_id: string | null
+  category_name?: string
+  subcategory_name?: string | null
 
 }
 
@@ -177,7 +179,13 @@ function addToCart(goToCheckout = false) {
 
 
       {/* SHAZZ_PDP_CONTEXT_BACK_BUTTON_V1 */}
-      <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-5 pt-4 sm:px-8 lg:px-12">
+        <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-2 text-[11px] font-medium text-black/50 sm:text-xs">
+          <Link href="/" className="transition hover:text-[#A8325A]">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/#catalogue" className="transition hover:text-[#A8325A]">{product.category_name ?? "Category"}</Link>
+          {product.subcategory_name && <><span aria-hidden="true">/</span><span className="text-black/75">{product.subcategory_name}</span></>}
+        </nav>
         <button
           type="button"
           onClick={() => {

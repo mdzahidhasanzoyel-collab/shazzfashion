@@ -44,6 +44,14 @@ export default async function ProductPage({
 
   if (error || !product) notFound()
 
+  const supabase = await createClient()
+  const [categoryResult, subcategoryResult] = await Promise.all([
+    supabase.from("categories").select("name").eq("id", product.category_id).maybeSingle(),
+    product.subcategory_id
+      ? supabase.from("subcategories").select("name").eq("id", product.subcategory_id).maybeSingle()
+      : Promise.resolve({ data: null }),
+  ])
+
   const details: ProductDetailsData = {
     id: product.id,
     name: product.name,
@@ -59,6 +67,8 @@ export default async function ProductPage({
     age_groups: product.age_groups ?? [],
     category_id: product.category_id,
     subcategory_id: product.subcategory_id,
+    category_name: categoryResult.data?.name ?? "Category",
+    subcategory_name: subcategoryResult.data?.name ?? null,
   }
 
   return (

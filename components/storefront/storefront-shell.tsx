@@ -406,13 +406,17 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
     getMobileViewportSnapshot,
     getServerViewportSnapshot
   )
-  const [mobileHelpOpen, setMobileHelpOpen] = useState(true)
+  const [mobileHelpOpen, setMobileHelpOpen] = useState(false)
   const [mobileFooterExpanded, setMobileFooterExpanded] = useState(false)
   const [mobileHelpOffset, setMobileHelpOffset] = useState({ x: 0, y: 0 })
   const [mobileHelpDragging, setMobileHelpDragging] = useState(false)
   const dragRef = useRef<MobileHelpDrag | null>(null)
   const suppressHelpClickRef = useRef(false)
   const mobileHelpStyle: MobileHelpStyle = {
+    left: "calc(50% - 22px)",
+    top: "calc(50% - 22px)",
+    right: "auto",
+    bottom: "auto",
     transform: `translate3d(${mobileHelpOffset.x}px, ${mobileHelpOffset.y}px, 0)`,
     transitionProperty: mobileHelpDragging ? "none" : undefined,
   }
@@ -549,7 +553,7 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
         onLostPointerCapture={finishMobileHelpDrag}
         aria-label={mobileHelpOpen ? "Close help menu" : "Open help menu"}
         aria-expanded={mobileHelpOpen}
-        className="fixed bottom-[calc(env(safe-area-inset-bottom)+1.5rem)] right-3 z-[130] flex h-11 w-11 touch-none select-none items-center justify-center rounded-full border-2 border-white bg-[#E83E8C] text-white shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-pink-300 lg:hidden"
+        className="fixed left-1/2 top-1/2 z-[130] flex h-11 w-11 touch-none select-none items-center justify-center rounded-full border-2 border-white bg-[#E83E8C] text-white shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-pink-300 lg:hidden"
         style={mobileHelpStyle}
       >
         {mobileHelpOpen ? (
