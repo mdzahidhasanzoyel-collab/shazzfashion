@@ -544,6 +544,7 @@ export default function StorefrontHeader() {
             .shazz-brand-text:active { color: #000000; }
           `}</style>
           <div className="flex flex-1 flex-row-reverse items-center justify-start gap-1 lg:flex-row lg:justify-end lg:gap-2">
+            <button type="button" aria-label={searchOpen ? "Close search" : "Open product search"} onClick={() => setSearchOpen((open) => !open)} className="absolute right-12 top-1/2 z-10 -translate-y-1/2 rounded-full p-2 text-[#873B5A] hover:bg-black/5 lg:hidden"><Search size={20} strokeWidth={2.2} /></button>
             <div className={searchOpen ? "absolute left-3 right-3 top-[calc(100%+8px)] z-50 block w-auto max-w-none lg:static lg:w-full lg:max-w-[280px]" : "hidden w-full max-w-[280px] lg:block"}>
               <label className="flex h-10 items-center gap-2 border border-[#873B5A] px-2 transition-colors focus-within:border-black">
                 <Search size={17} aria-hidden="true" className="text-[#873B5A]" />
