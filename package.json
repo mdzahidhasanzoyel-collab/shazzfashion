@@ -1,8 +1,9 @@
 {
   "name": "Shazz Fashion",
   "version": "0.0.1",
-  "type": "module",
   "private": true,
+  "type": "module",
+  "packageManager": "npm@11.19.1",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
