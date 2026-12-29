@@ -239,7 +239,7 @@ export default function StorefrontFooter() {
                 (method) => method.category === "cards" || method.category === "banking"
               ) && (
                 <>
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
+                  <span className="shazz-footer-payment-title text-xs font-extrabold uppercase tracking-wider text-[#000000]">
                     Cards &amp; Banking
                   </span>
                   {paymentMethods
@@ -279,7 +279,7 @@ export default function StorefrontFooter() {
           href="/orvanta-technologies-preview.html#services"
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-0 shrink-0 text-white transition-colors duration-200 hover:text-[#FFB6D5] sm:ml-auto"
+          className="shazz-orvanta-credit ml-0 shrink-0 text-white transition-colors duration-200 hover:text-[#FFB6D5] sm:ml-auto"
         >
           Deployed by Orvanta Technologies
         </a>

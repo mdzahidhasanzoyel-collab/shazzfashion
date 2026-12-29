@@ -569,3 +569,120 @@ html {
     animation: none;
   }
 }
+
+
+/* SHAZZ MOBILE-ONLY LOADING, TYPE AND REVIEW PRESENTATION */
+@media (max-width: 639px) {
+  body,
+  body :where(h1,h2,h3,h4,p,a,button,span,label,input,select,textarea,li,small,strong,em) {
+    font-family: var(--font-outfit), sans-serif !important;
+    font-synthesis: none;
+  }
+
+  .shazz-header-cart {
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .shazz-footer-payment-title {
+    font-size: 0.61rem !important;
+    letter-spacing: 0.1em;
+  }
+
+  .shazz-footer-bottom {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.35rem !important;
+  }
+
+  .shazz-orvanta-credit {
+    display: block;
+    margin-left: 0 !important;
+    text-align: center;
+  }
+
+  /* The brand mark stays visible behind any image until its source finishes loading. */
+  img {
+    background-color: #fff;
+    background-image: url("/shazz-logo.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
+
+  .shazz-review-card {
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .shazz-review-card:active {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .shazz-review-card > div:first-child:has(img) {
+    margin-bottom: 0.7rem;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+
+  .shazz-review-card img {
+    height: 9rem !important;
+    border-radius: 0.25rem !important;
+    background-color: #fff;
+  }
+
+  .shazz-review-card p {
+    margin-bottom: 0.65rem;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: #40343a;
+  }
+
+  .shazz-review-card > div:last-child {
+    margin-top: 0.25rem;
+    padding-top: 0.35rem !important;
+    border: 0 !important;
+  }
+
+  .shazz-mobile-loading-logo {
+    display: flex;
+  }
+}
+
+.shazz-mobile-loading-logo {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.shazz-mobile-loading-logo img {
+  width: 112px;
+  height: 64px;
+  object-fit: contain;
+  animation: shazzLoadingPulse 1.2s ease-in-out infinite;
+}
+
+@media (max-width: 639px) {
+  .shazz-mobile-loading-logo {
+    display: flex;
+  }
+
+  .shazz-desktop-loading-content {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shazz-mobile-loading-logo img {
+    animation: none;
+  }
+}

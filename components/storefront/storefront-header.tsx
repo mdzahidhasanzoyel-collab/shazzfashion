@@ -591,7 +591,7 @@ export default function StorefrontHeader() {
             <Link
               href="/cart"
               aria-label={`Shopping bag, ${cartCount} items`}
-              className="relative inline-flex rounded-full border border-[#873B5A] p-2 text-[#873B5A] transition hover:border-black hover:bg-black/5 hover:text-black"
+              className="shazz-header-cart relative inline-flex rounded-full border border-[#873B5A] p-2 text-[#873B5A] transition hover:border-black hover:bg-black/5 hover:text-black"
             >
               <ShoppingBag size={21} strokeWidth={2.6} />
               {cartCount > 0 && (

@@ -1,7 +1,10 @@
-﻿export default function Loading() {
+export default function Loading() {
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6">
-      <div className="grid gap-8 md:grid-cols-2">
+      <div className="shazz-mobile-loading-logo min-h-[55vh] w-full">
+        <img src="/shazz-logo.jpg" alt="SHAZZ Fashion loading" />
+      </div>
+      <div className="shazz-desktop-loading-content grid gap-8 md:grid-cols-2">
         <div className="aspect-[4/5] w-full animate-pulse bg-neutral-100" />
         <div className="space-y-5 pt-2">
           <div className="h-4 w-28 animate-pulse bg-neutral-100" />
