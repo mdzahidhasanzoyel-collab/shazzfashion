@@ -1095,7 +1095,10 @@ export default function Page() {
             </div>
 
             <div className="flex flex-col gap-2 sm:hidden">
-              {categories.map((category) => {
+              {[...categories].sort((a, b) => {
+                const rank = (name: string) => /women/i.test(name) ? 0 : /men/i.test(name) ? 1 : /kids|children/i.test(name) ? 2 : 3
+                return rank(a.name) - rank(b.name)
+              }).map((category) => {
                 const Icon = category.icon
 
                 return (
