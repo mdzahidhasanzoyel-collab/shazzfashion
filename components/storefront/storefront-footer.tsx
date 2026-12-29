@@ -62,7 +62,7 @@ export default function StorefrontFooter() {
 
   return (
     <footer
-      className="bg-white"
+      className="shazz-mobile-footer bg-white"
       style={{ fontFamily: "var(--font-inter), sans-serif" }}
     >
       <svg
