@@ -897,27 +897,27 @@ export default function Page() {
             <div
               role="group"
               aria-label={`${product.name} image gallery`}
-              className="flex items-center justify-center gap-0.5"
+              className="flex items-center justify-center gap-1"
             >
-              {productImages.map((image, index) => (
+              {Array.from({ length: 4 }, (_, indicatorIndex) => (
                 <button
-                  key={`${product.id}-${image}`}
+                  key={`${product.id}-indicator-${indicatorIndex}`}
                   type="button"
-                  aria-label={`Show ${product.name} image ${index + 1}`}
-                  aria-pressed={activeImageIndex === index}
+                  aria-label={`Show ${product.name} image ${Math.min(indicatorIndex, productImages.length - 1) + 1}`}
+                  aria-pressed={Math.min(activeImageIndex, 3) === indicatorIndex}
                   onClick={() =>
                     setProductImageIndexes((current) => ({
                       ...current,
-                      [product.id]: index,
+                      [product.id]: Math.min(indicatorIndex, productImages.length - 1),
                     }))
                   }
-                  className="grid h-5 w-5 place-items-center"
+                  className="grid h-4 w-5 place-items-center"
                 >
                   <span
-                    className={`h-1.5 rounded-full transition-all ${
-                      activeImageIndex === index
-                        ? "w-3.5 bg-[#873B5A]"
-                        : "w-1.5 bg-[#873B5A]/30"
+                    className={`h-[2px] rounded-full transition-all ${
+                      Math.min(activeImageIndex, 3) === indicatorIndex
+                        ? "w-5 bg-[#873B5A]"
+                        : "w-3 bg-[#873B5A]/30"
                     }`}
                   />
                 </button>
