@@ -165,6 +165,7 @@ export default function Page() {
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
   const [priceFilter, setPriceFilter] = useState("all")
   const [colorFilter, setColorFilter] = useState("all")
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [storefrontDataLoaded, setStorefrontDataLoaded] = useState(false)
 
   const [categories, setCategories] = useState<StoreCategory[]>([])
@@ -1373,7 +1374,7 @@ export default function Page() {
                 </button>
               </div>
 
-              <div className="mb-5 grid grid-cols-2 gap-2 rounded-xl border border-[#873B5A]/15 bg-[#fffafb] p-3 sm:flex sm:items-center">
+              <div className="mb-5 hidden grid-cols-2 gap-2 rounded-xl border border-[#873B5A]/15 bg-[#fffafb] p-3 sm:grid sm:items-center">
                 <label className="flex min-w-0 flex-col gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#756d6d]">
                   Price
                   <select value={priceFilter} onChange={(event) => setPriceFilter(event.target.value)} className="h-10 w-full rounded-lg border border-black/10 bg-white px-2 text-xs font-medium normal-case tracking-normal text-[#171313] outline-none focus:border-[#873B5A] sm:min-w-40">
@@ -1391,6 +1392,45 @@ export default function Page() {
                   </select>
                 </label>
                 {(priceFilter !== "all" || colorFilter !== "all") && <button type="button" onClick={() => { setPriceFilter("all"); setColorFilter("all") }} className="col-span-2 self-end text-left text-[10px] font-bold uppercase tracking-[0.12em] text-[#873B5A] underline underline-offset-4 sm:ml-auto sm:col-span-1">Clear filters</button>}
+              </div>
+
+              <div className="mb-4 sm:hidden">
+                <button
+                  type="button"
+                  aria-expanded={mobileFiltersOpen}
+                  aria-controls="shazz-mobile-product-filters"
+                  onClick={() => setMobileFiltersOpen((open) => !open)}
+                  className="flex min-h-10 w-full items-center justify-between border-b border-black/15 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.16em] text-[#873B5A]"
+                >
+                  <span className="flex items-center gap-2">
+                    Filter
+                    {(priceFilter !== "all" || colorFilter !== "all") && <span className="h-1.5 w-1.5 rounded-full bg-[#873B5A]" />}
+                  </span>
+                  <span className="text-base leading-none" aria-hidden="true">{mobileFiltersOpen ? "−" : "+"}</span>
+                </button>
+                {mobileFiltersOpen && (
+                  <div id="shazz-mobile-product-filters" className="grid grid-cols-2 gap-3 border-b border-black/10 py-3">
+                    <label className="flex min-w-0 flex-col gap-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#756d6d]">
+                      Price
+                      <select value={priceFilter} onChange={(event) => setPriceFilter(event.target.value)} className="h-9 w-full border-0 border-b border-black/20 bg-transparent px-0 text-[11px] font-medium normal-case tracking-normal text-[#171313] outline-none focus:border-[#873B5A]">
+                        <option value="all">All prices</option>
+                        <option value="under-2000">Under ৳2,000</option>
+                        <option value="2000-5000">৳2,000 – ৳5,000</option>
+                        <option value="over-5000">Over ৳5,000</option>
+                      </select>
+                    </label>
+                    <label className="flex min-w-0 flex-col gap-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#756d6d]">
+                      Color
+                      <select value={colorFilter} onChange={(event) => setColorFilter(event.target.value)} className="h-9 w-full border-0 border-b border-black/20 bg-transparent px-0 text-[11px] font-medium normal-case tracking-normal text-[#171313] outline-none focus:border-[#873B5A]">
+                        <option value="all">All colors</option>
+                        {availableCatalogueColors.map((color) => <option key={color} value={color}>{color}</option>)}
+                      </select>
+                    </label>
+                    {(priceFilter !== "all" || colorFilter !== "all") && (
+                      <button type="button" onClick={() => { setPriceFilter("all"); setColorFilter("all") }} className="col-span-2 justify-self-start text-[9px] font-semibold uppercase tracking-[0.12em] text-[#873B5A] underline underline-offset-4">Clear filters</button>
+                    )}
+                  </div>
+                )}
               </div>
 
               {filteredCatalogueProducts.length > 0 ? (
