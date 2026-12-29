@@ -401,7 +401,6 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
     getServerViewportSnapshot
   )
   const [mobileHelpOpen, setMobileHelpOpen] = useState(false)
-  const [mobileFooterExpanded, setMobileFooterExpanded] = useState(false)
   const [pageLoading, setPageLoading] = useState(true)
 
   useEffect(() => {
@@ -434,9 +433,9 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
   const dragRef = useRef<MobileHelpDrag | null>(null)
   const suppressHelpClickRef = useRef(false)
   const mobileHelpStyle: MobileHelpStyle = {
-    left: "calc(50% - 22px)",
+    left: "auto",
+    right: "12px",
     top: "calc(50% - 22px)",
-    right: "auto",
     bottom: "auto",
     transform: `translate3d(${mobileHelpOffset.x}px, ${mobileHelpOffset.y}px, 0)`,
     transitionProperty: mobileHelpDragging ? "none" : undefined,
@@ -537,45 +536,7 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       )}
-      <div className="mx-auto w-full max-w-[1440px] px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+4rem)] lg:hidden">
-        <button
-          type="button"
-          aria-expanded={mobileFooterExpanded}
-          aria-controls="storefront-footer-content"
-          onClick={() => setMobileFooterExpanded((expanded) => !expanded)}
-          className="inline-flex min-h-11 min-w-[8.5rem] items-center justify-between gap-3 rounded-xl border border-[#873B5A]/20 bg-white px-4 py-2 text-sm font-semibold text-[#873B5A] shadow-sm transition-colors hover:bg-[#873B5A]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#873B5A] active:scale-[0.98]"
-        >
-          <span>{mobileFooterExpanded ? "Hide Footer" : "Show Footer"}</span>
-          <svg
-            viewBox="0 0 24 24"
-            className="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            {mobileFooterExpanded ? (
-              <path d="m6 15 6-6 6 6" />
-            ) : (
-              <path d="m6 9 6 6 6-6" />
-            )}
-          </svg>
-        </button>
-      </div>
-      <div
-        id="storefront-footer-content"
-        aria-hidden={isMobileViewport && !mobileFooterExpanded}
-        inert={isMobileViewport && !mobileFooterExpanded}
-        className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-in-out motion-reduce:transition-none lg:grid-rows-[1fr] ${
-          mobileFooterExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-        }`}
-      >
-        <div className="min-h-0 overflow-hidden lg:overflow-visible">
-          <StorefrontFooter />
-        </div>
-      </div>
+      <StorefrontFooter />
 
       <CartFloatingButton mobileMenuOpen={mobileHelpOpen} />
       <InstantAssistantFloatingButton mobileMenuOpen={mobileHelpOpen} />
@@ -597,9 +558,10 @@ export default function StorefrontShell({ children }: { children: ReactNode }) {
         onLostPointerCapture={finishMobileHelpDrag}
         aria-label={mobileHelpOpen ? "Close help menu" : "Open help menu"}
         aria-expanded={mobileHelpOpen}
-        className="fixed left-1/2 top-1/2 z-[130] flex h-11 w-11 touch-none select-none items-center justify-center rounded-full border-2 border-white bg-[#E83E8C] text-white shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-pink-300 lg:hidden"
+        className="fixed z-[130] flex min-h-11 min-w-11 touch-none select-none flex-col items-center justify-center gap-0.5 rounded-full border-2 border-white bg-[#E83E8C] px-2 py-1 text-white shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-pink-300 lg:hidden"
         style={mobileHelpStyle}
       >
+        <span className="text-[8px] font-extrabold uppercase tracking-[0.12em] leading-none">Help</span>
         {mobileHelpOpen ? (
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
             <path d="m18 6-12 12M6 6l12 12" />
