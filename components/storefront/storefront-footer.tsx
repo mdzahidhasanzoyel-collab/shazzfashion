@@ -281,7 +281,7 @@ export default function StorefrontFooter() {
           rel="noopener noreferrer"
           className="ml-0 shrink-0 text-white transition-colors duration-200 hover:text-[#FFB6D5] sm:ml-auto"
         >
-          Developed by Orvanta Technologies
+          Deployed by Orvanta Technologies
         </a>
       </div>
     </footer>
