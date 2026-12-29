@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowRight, Baby, ChevronRight, Heart, Headset, House, Images, Info, Menu, Package, PhoneCall, Search, Shirt, ShoppingBag, Sparkles, Store, UserRound, X } from "lucide-react"
+import { ArrowRight, Baby, ChevronRight, Heart, Headset, House, Images, Info, Package, PhoneCall, Search, Shirt, ShoppingBag, Sparkles, Store, UserRound, X } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 const defaultCategories = [
   { name: "New Arrivals", icon: Sparkles, tone: "rose" },
@@ -995,37 +995,5 @@ export default function StorefrontHeader() {
         </div>
       )}
     </>
-  )
-}
-function SearchResults({
-  results,
-  onChoose,
-}: {
-  results: StoreCategory[]
-  onChoose: (name: string) => void
-}) {
-  return (
-    <div className="z-50 mt-2 border border-black/10 bg-white p-2 shadow-xl lg:absolute lg:left-0 lg:right-0 lg:mt-1">
-      <p className="px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#817777]">
-        Matching categories
-      </p>
-      {results.length ? (
-        results.map((category) => (
-          <button
-            key={category.name}
-            type="button"
-            onClick={() => onChoose(category.name)}
-            className="flex w-full items-center justify-between px-3 py-3 text-left text-sm transition hover:bg-[#fcf7f6]"
-          >
-            {category.name.replace(/\s+fashion$/i, "")}
-            <ChevronRight size={15} aria-hidden="true" />
-          </button>
-        ))
-      ) : (
-        <p className="px-3 py-4 text-xs leading-5 text-[#756d6d]">
-          No matching category found.
-        </p>
-      )}
-    </div>
   )
 }
