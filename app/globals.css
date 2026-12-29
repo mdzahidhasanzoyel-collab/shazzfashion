@@ -415,7 +415,7 @@ html {
     height: auto;
     object-fit: contain;
   }
-
+}
 
 @keyframes shazzLoadingPulse {
   0%, 100% { opacity: .58; transform: scale(.96); filter: drop-shadow(0 5px 12px rgba(135, 59, 90, .10)); }
