@@ -764,7 +764,7 @@ export default function StorefrontHeader() {
         </div>
         {mobileMenuOpen && (
           <div className="absolute inset-x-0 top-full max-h-[calc(100vh-60px)] overflow-y-auto border-t border-black/10 bg-white px-5 pb-7 pt-5 shadow-lg lg:hidden">
-            <nav aria-label="Mobile Main Navigation" className="mb-5 grid grid-cols-2 gap-x-4">
+            <nav aria-label="Mobile Main Navigation" className="mb-5 flex flex-col gap-0">
               <Link href="/" aria-label="Home" onClick={() => setMobileMenuOpen(false)} className="flex min-h-11 items-center gap-3 border-b border-[#873B5A]/20 px-2 text-sm font-bold uppercase tracking-[0.08em] text-[#873B5A] transition hover:text-black">
                 <House size={20} strokeWidth={2.2} aria-hidden="true" />
                 <span>Home</span>
@@ -781,7 +781,7 @@ export default function StorefrontHeader() {
                 <Headset size={20} strokeWidth={2.2} aria-hidden="true" />
                 <span>Contact</span>
               </Link>
-              <Link href="/photo-gallery" aria-label="Photo Gallery" onClick={() => setMobileMenuOpen(false)} className="col-span-2 flex min-h-11 items-center gap-3 border-b border-[#873B5A]/20 px-2 text-sm font-bold uppercase tracking-[0.08em] text-[#873B5A] transition hover:text-black">
+              <Link href="/photo-gallery" aria-label="Photo Gallery" onClick={() => setMobileMenuOpen(false)} className="flex min-h-11 items-center gap-3 border-b border-[#873B5A]/20 px-2 text-sm font-bold uppercase tracking-[0.08em] text-[#873B5A] transition hover:text-black">
                 <Images size={20} strokeWidth={2.2} aria-hidden="true" />
                 <span>Photo Gallery</span>
               </Link>
@@ -818,13 +818,13 @@ export default function StorefrontHeader() {
                 )}
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-1">
+              <div className="flex flex-col gap-0">
                 {categories.map((category) => (
                   <button
                     key={category.name}
                     type="button"
                     onClick={() => chooseCategory(category.name)}
-                    className="flex min-h-11 items-center justify-between border-b border-black/5 px-2 text-left text-xs font-semibold uppercase tracking-[0.08em]"
+                    className="flex min-h-12 w-full items-center justify-between border-b border-[#873B5A]/15 px-2 text-left text-xs font-semibold uppercase tracking-[0.1em] text-[#873B5A] transition-colors duration-200 active:bg-[#873B5A]/5"
                   >
                     {category.name.replace(/\s+fashion$/i, "")}
                     <ChevronRight size={15} aria-hidden="true" />
