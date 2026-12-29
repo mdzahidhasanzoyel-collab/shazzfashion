@@ -440,7 +440,7 @@ export default function StorefrontHeader() {
               onClick={() => setMobileMenuOpen((open) => !open)}
               className="absolute right-[5.5rem] top-1/2 z-10 -translate-y-1/2 rounded-full p-2 text-[#873B5A] transition hover:bg-black/5 hover:text-black lg:hidden"
             >
-              {mobileMenuOpen ? <X size={22} strokeWidth={2.6} /> : <Menu size={22} strokeWidth={2.6} />}
+              {mobileMenuOpen ? <X size={22} strokeWidth={2.6} /> : <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M3 6h18M6 12h12M3 18h18" /></svg>}
             </button>
 
             <Link
