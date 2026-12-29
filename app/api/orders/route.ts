@@ -279,7 +279,7 @@ export async function POST(request: Request) {
 
     const orderId = randomUUID()
 
-    const { data: insertedOrder, error: insertError } = await supabase
+    const { error: insertError } = await supabase
       .from("orders")
       .insert({
         id: orderId,
@@ -303,29 +303,33 @@ export async function POST(request: Request) {
         payment_status: "pending",
         order_status: "pending",
       })
-      .select("order_number,receipt_token,subtotal,delivery_region,delivery_charge,total,order_status,payment_status")
-      .single()
 
     if (insertError) {
       console.error("Order insert failed:", insertError)
       return NextResponse.json(
-        { error: "Order could not be saved. Please try again." },
+        {
+          success: false,
+          error: insertError.message || "Order could not be saved. Please try again.",
+        },
         { status: 500 }
       )
     }
 
+    // Do not request a SELECT representation after INSERT: public checkout may
+    // have INSERT permission without SELECT permission under Supabase RLS.
+    // The UUID and receipt token were generated above and are sufficient here.
     return NextResponse.json(
       {
         success: true,
-        order_id: insertedOrder.order_number,
-        receipt_token: insertedOrder.receipt_token,
+        order_id: orderId,
+        receipt_token: receiptToken,
         receipt: {
-          subtotal: insertedOrder.subtotal,
-          delivery_region: insertedOrder.delivery_region,
-          delivery_charge: insertedOrder.delivery_charge,
-          total: insertedOrder.total,
-          order_status: insertedOrder.order_status,
-          payment_status: insertedOrder.payment_status,
+          subtotal,
+          delivery_region: deliveryRegion,
+          delivery_charge: deliveryCharge,
+          total: orderTotal,
+          order_status: "pending",
+          payment_status: "pending",
         },
       },
       { status: 201 }
