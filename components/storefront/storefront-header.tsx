@@ -804,7 +804,21 @@ export default function StorefrontHeader() {
               />
             </label>
             {searchOpen && searchQuery.trim() ? (
-              <SearchResults results={matchingCategories} onChoose={chooseCategory} />
+              <div className="mb-5 border border-black/10">
+                {matchingCategories.length > 0 ? matchingCategories.map((category) => (
+                  <button
+                    key={category.name}
+                    type="button"
+                    onClick={() => chooseCategory(category.name)}
+                    className="flex w-full items-center justify-between border-b border-black/5 px-3 py-3 text-left text-sm last:border-b-0"
+                  >
+                    {category.name}
+                    <ChevronRight size={15} aria-hidden="true" />
+                  </button>
+                )) : (
+                  <p className="px-3 py-4 text-xs text-[#756d6d]">No matching categories found.</p>
+                )}
+              </div>
             ) : (
               <div className="grid grid-cols-2 gap-1">
                 {categories.map((category) => (
