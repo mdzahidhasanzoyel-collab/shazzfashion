@@ -88,15 +88,15 @@ export default function StorefrontFooter() {
               width={600}
               height={225}
               quality={75}
-              className="h-14 w-40 object-contain object-left sm:h-[100px] sm:w-[260px] sm:-ml-2 sm:-mt-2"
+              className="h-10 w-28 object-contain object-left sm:h-[100px] sm:w-[260px] sm:-ml-2 sm:-mt-2"
             />
           </Link>
 
-          <p className="mt-1 text-sm font-bold tracking-wide text-black sm:text-base sm:font-extrabold">
+          <p className="shazz-footer-brand mt-1 text-xs font-bold tracking-[0.12em] text-black sm:text-base sm:font-extrabold">
             {content.brand.name}
           </p>
 
-          <p className="mt-1 max-w-[22rem] text-xs font-semibold leading-5 text-black sm:mt-2 sm:whitespace-nowrap sm:font-bold sm:leading-6">
+          <p className="shazz-footer-tagline mt-1 max-w-[22rem] text-[10px] font-medium leading-4 text-black sm:mt-2 sm:whitespace-nowrap sm:text-xs sm:font-bold sm:leading-6">
             All types of clothing · Wholesale & Retail
           </p>
         </div>
@@ -116,7 +116,7 @@ export default function StorefrontFooter() {
                 )
                 setOpenMobileItemKey(null)
               }}
-              className="flex w-full items-center justify-between gap-2 border-b border-[#873B5A]/25 py-2 text-left text-xs font-extrabold uppercase tracking-[0.08em] text-black sm:hidden"
+              className="shazz-footer-accordion flex w-full items-center justify-between gap-2 border-b border-[#873B5A]/25 py-2 text-left text-[10px] font-bold uppercase tracking-[0.12em] text-black sm:hidden"
             >
               <span>{section.title}</span>
               <span aria-hidden="true" className="text-base text-[#873B5A]">
@@ -168,7 +168,7 @@ export default function StorefrontFooter() {
                             current === itemKey ? null : itemKey
                           )
                         }
-                        className="flex w-full items-center justify-between gap-2 py-1.5 text-left text-xs font-semibold text-black"
+                        className="shazz-footer-item flex w-full items-center justify-between gap-2 py-1.5 text-left text-[11px] font-medium text-black"
                       >
                         <span>{item.label}</span>
                         <span aria-hidden="true" className="text-sm text-[#873B5A]">
@@ -177,7 +177,7 @@ export default function StorefrontFooter() {
                       </button>
 
                       {openMobileItemKey === itemKey && (
-                        <div className="pb-2 pr-2 text-xs leading-5 text-gray-700">
+                        <div className="shazz-footer-item-content pb-2 pr-2 text-[11px] leading-5 text-gray-700">
                           <p className="whitespace-pre-wrap break-words">
                             {item.content?.trim() || "Information will be updated soon."}
                           </p>
@@ -208,7 +208,7 @@ export default function StorefrontFooter() {
             <div className="flex min-w-max items-center justify-start gap-x-3 whitespace-nowrap md:justify-end">
               {paymentMethods.some((method) => method.category === "mobile_banking") && (
                 <>
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
+                  <span className="shazz-footer-payment-title text-[9px] font-bold uppercase tracking-[0.13em] text-[#000000]">
                     Mobile Banking
                   </span>
                   {paymentMethods
@@ -216,14 +216,14 @@ export default function StorefrontFooter() {
                     .map((method) => (
                       <div
                         key={method.id}
-                        className="flex h-9 items-center gap-2 rounded-md border border-gray-200 bg-white px-2.5"
+                        className="shazz-footer-payment flex h-8 items-center gap-2 rounded-md border border-gray-200 bg-white px-2"
                         title={method.provider}
                       >
                         {method.logo_url ? (
                           <img
                             src={method.logo_url}
                             alt={`${method.provider} logo`}
-                            className="h-7 w-auto max-w-[76px] object-contain"
+                            className="h-6 w-auto max-w-[64px] object-contain"
                           />
                         ) : (
                           <span className="text-xs font-bold text-gray-700">
@@ -273,7 +273,7 @@ export default function StorefrontFooter() {
         </div>
       </div>
 
-      <div className="flex w-full flex-col items-center justify-center gap-1 bg-[#873B5A] px-3 py-3 text-center text-xs font-bold text-white sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4 sm:gap-y-1 sm:px-5 sm:py-2 sm:text-sm">
+      <div className="shazz-footer-bottom flex w-full flex-col items-center justify-center gap-1 bg-[#873B5A] px-3 py-3 text-center text-[10px] font-semibold text-white sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4 sm:gap-y-1 sm:px-5 sm:py-2 sm:text-sm">
         <span className="w-full min-w-0 sm:w-auto">{copyright}</span>
         <a
           href="/orvanta-technologies-preview.html#services"
