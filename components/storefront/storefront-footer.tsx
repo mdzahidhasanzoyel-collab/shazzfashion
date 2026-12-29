@@ -67,7 +67,7 @@ export default function StorefrontFooter() {
     >
       <svg
         aria-hidden="true"
-        className="block h-3 w-full"
+        className="hidden h-3 w-full sm:block"
         viewBox="0 0 1440 14"
         preserveAspectRatio="none"
         fill="none"
