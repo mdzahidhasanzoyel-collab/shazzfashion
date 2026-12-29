@@ -995,7 +995,7 @@ export default function Page() {
 
   return (
     <main className="min-h-screen bg-white pb-20 text-[#171313] lg:pb-0">
-      {!storefrontDataLoaded && <div role="status" aria-live="polite" className="fixed inset-0 z-[200] flex items-center justify-center bg-white/95 backdrop-blur-sm lg:hidden"><span className="shazz-loading-word font-serif text-3xl font-black tracking-[0.2em] text-[#873B5A]">SHAZZ</span><span className="sr-only">Loading store</span></div>}
+      {!storefrontDataLoaded && <div role="status" aria-live="polite" className="fixed inset-0 z-[200] flex items-center justify-center bg-white/95 backdrop-blur-sm lg:hidden"><img src="/shazz-logo.jpg" alt="SHAZZ Fashion" className="shazz-loading-logo h-20 w-44 object-contain" /><span className="sr-only">Loading store</span></div>}
       <div className="flex flex-col">
         <section
           id="browse"
