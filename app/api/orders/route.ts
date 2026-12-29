@@ -283,6 +283,7 @@ export async function POST(request: Request) {
       .from("orders")
       .insert({
         id: orderId,
+        order_number: orderId,
         customer_name: customerName,
         customer_phone: customerPhone,
         customer_email: customerEmail || null,

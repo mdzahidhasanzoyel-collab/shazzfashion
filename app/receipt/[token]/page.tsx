@@ -175,12 +175,12 @@ export default async function ReceiptPage({
                     <p className="font-semibold">{item.name}</p>
                     <p className="mt-1 text-xs text-gray-500">
                       Qty: {item.quantity}
-                      {item.size ? ` Â· Size: ${item.size}` : ""}
-                      {item.color ? ` Â· Color: ${item.color}` : ""}
-                      {item.age ? ` Â· Age: ${item.age}` : ""}
+                      {item.size ? ` · Size: ${item.size}` : ""}
+                      {item.color ? ` · Color: ${item.color}` : ""}
+                      {item.age ? ` · Age: ${item.age}` : ""}
                     </p>
                     <p className="mt-1 text-xs text-gray-500">
-                      {money(item.price)} Ã— {item.quantity}
+                      {money(item.price)} × {item.quantity}
                     </p>
                   </div>
                   <p className="shrink-0 text-sm font-semibold">
