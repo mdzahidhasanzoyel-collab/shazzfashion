@@ -876,7 +876,7 @@ export default function Page() {
               event.stopPropagation()
               addCatalogueProductToCart(product)
             }}
-            className="shazz-mobile-product-plus absolute bottom-1.5 right-1.5 z-20 grid h-7 w-7 place-items-center rounded-full border border-white/80 bg-white/95 text-[#873B5A] shadow-md transition active:scale-95 md:hidden"
+            className="shazz-mobile-product-plus absolute bottom-1.5 right-1.5 z-20 grid h-6 w-6 place-items-center rounded-full border border-white/80 bg-white/95 text-[#873B5A] shadow-md transition active:scale-95 md:hidden"
           >
             <svg
               viewBox="0 0 24 24"
@@ -977,7 +977,7 @@ export default function Page() {
           className="scroll-mt-32 -mt-3 order-2 border-y border-black/10 bg-white sm:mt-0 lg:order-2"
         >
           <div className="mx-auto max-w-[1440px] px-5 pt-0 pb-16 sm:px-8 sm:pt-3 sm:pb-20 lg:px-12 lg:pt-8">
-            <h2 className="mb-4 w-full max-w-full whitespace-normal text-center font-serif text-lg tracking-[-0.025em] text-[#171313] sm:mb-6 sm:text-3xl">
+            <h2 className="mb-4 hidden w-full max-w-full whitespace-normal text-center font-serif text-lg tracking-[-0.025em] text-[#171313] sm:mb-6 sm:block sm:text-3xl">
               Shop by Category
             </h2>
 
@@ -1094,7 +1094,7 @@ export default function Page() {
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:hidden">
+            <div className="flex flex-col gap-2 sm:hidden">
               {categories.map((category) => {
                 const Icon = category.icon
 
@@ -1104,7 +1104,7 @@ export default function Page() {
                     type="button"
                     aria-pressed={activeCategory === category.name}
                     onClick={() => chooseCategory(category.name)}
-                    className={`group relative aspect-square min-w-0 overflow-hidden border border-[#873B5A]/15 bg-[#f5e9eb] text-left transition-colors ${
+                    className={`group relative flex h-24 w-full min-w-0 items-center overflow-hidden rounded-xl border border-[#873B5A]/15 bg-[#f5e9eb] text-left transition-colors ${
                       activeCategory === category.name
                         ? "ring-2 ring-[#a75a68] ring-offset-2"
                         : ""
@@ -1115,14 +1115,14 @@ export default function Page() {
                         src={category.image_url}
                         alt=""
                         loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover"
+                        className="h-full w-24 shrink-0 object-cover"
                       />
                     ) : (
-                      <span className="absolute inset-0 flex items-center justify-center text-[#873B5A]">
+                      <span className="flex h-full w-24 shrink-0 items-center justify-center text-[#873B5A]">
                         <Icon size={34} strokeWidth={1.4} aria-hidden="true" />
                       </span>
                     )}
-                    <span className="absolute inset-x-0 bottom-0 flex min-h-10 items-center bg-white/90 px-3 py-2 font-serif text-xs leading-tight text-[#171313]">
+                    <span className="flex min-h-10 min-w-0 flex-1 items-center bg-white px-4 py-2 font-serif text-sm font-medium leading-tight text-[#171313]">
                       {category.name}
                     </span>
                   </button>
@@ -1239,7 +1239,7 @@ export default function Page() {
 
         <section
           id="home"
-          className="relative isolate order-1 flex min-h-[250px] w-full items-center overflow-hidden sm:min-h-[620px] lg:order-1 lg:min-h-[680px]"
+          className="relative isolate order-1 flex min-h-[210px] w-full items-center overflow-hidden sm:min-h-[620px] lg:order-1 lg:min-h-[680px]"
         >
           <div className="absolute bottom-24 left-1/2 z-20 hidden w-full max-w-[1440px] -translate-x-1/2 px-5 sm:bottom-8 sm:block sm:px-8 lg:px-12">
             <div className="flex flex-wrap items-center justify-center gap-3">
