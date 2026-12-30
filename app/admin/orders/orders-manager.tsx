@@ -13,6 +13,7 @@ import {
   Package,
   Printer,
   ShoppingBag,
+  Trash2,
   UserRound,
   X,
 } from "lucide-react"
@@ -108,6 +109,8 @@ export default function OrdersManager({
   const [selectedOrder, setSelectedOrder] = useState<OrderRecord | null>(null)
   const [paymentProofLoadingId, setPaymentProofLoadingId] = useState<string | null>(null)
   const [paymentProofError, setPaymentProofError] = useState<string | null>(null)
+  const [isClearingOrders, setIsClearingOrders] = useState(false)
+  const [showClearOrdersConfirmation, setShowClearOrdersConfirmation] = useState(false)
 
   async function openOrderDetails(order: OrderRecord) {
     setSelectedOrder({ ...order, payment_screenshot_url: null })
@@ -255,6 +258,32 @@ export default function OrdersManager({
     } catch (error) {
       alert(error instanceof Error ? error.message : "Payment status update failed.")
       setPaymentStatusUpdatingId(null)
+    }
+  }
+
+  async function clearAllOrders() {
+    if (!orders.length || isClearingOrders) {
+      return
+    }
+
+    setIsClearingOrders(true)
+
+    try {
+      const response = await fetch("/api/admin/orders", { method: "POST" })
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to remove orders from Order Management.")
+      }
+
+      setOrders([])
+      setSelectedOrder(null)
+      setShowClearOrdersConfirmation(false)
+      alert("Orders have been removed from Order Management.")
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Unable to clear orders.")
+    } finally {
+      setIsClearingOrders(false)
     }
   }
 
@@ -462,6 +491,15 @@ export default function OrdersManager({
               <button type="button" onClick={exportPdf} disabled={!orders.length}
                 className="inline-flex min-h-10 items-center gap-2 border border-red-700 px-3 text-xs font-bold text-red-700 hover:bg-red-700 hover:text-white disabled:opacity-40">
                 <FileText size={14} /> PDF
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowClearOrdersConfirmation(true)}
+                disabled={!orders.length || isClearingOrders}
+                className="inline-flex min-h-10 items-center gap-2 border border-red-700 px-3 text-xs font-bold text-red-700 hover:bg-red-700 hover:text-white disabled:opacity-40"
+              >
+                <Trash2 size={14} />
+                {isClearingOrders ? "Clearing..." : "Clear All Orders"}
               </button>
             </div>
           </div>
@@ -951,6 +989,39 @@ export default function OrdersManager({
               >
                 <Printer size={15} />
                 Print Order
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {showClearOrdersConfirmation && (
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/60 p-4">
+          <section
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="clear-orders-title"
+            className="w-full max-w-md bg-white p-6 shadow-2xl"
+          >
+            <h2 id="clear-orders-title" className="text-lg font-extrabold">
+              Have you exported all orders? Do you want to remove all orders from Order Management?
+            </h2>
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setShowClearOrdersConfirmation(false)}
+                disabled={isClearingOrders}
+                className="min-h-11 border border-gray-300 px-6 text-sm font-bold text-gray-700 hover:bg-gray-100 disabled:opacity-50"
+              >
+                No
+              </button>
+              <button
+                type="button"
+                onClick={() => void clearAllOrders()}
+                disabled={isClearingOrders}
+                className="min-h-11 bg-red-700 px-6 text-sm font-bold text-white hover:bg-red-800 disabled:opacity-50"
+              >
+                Yes
               </button>
             </div>
           </section>
