@@ -31,10 +31,7 @@ const defaults: SmsSettings = {
 
 আপনার SHAZZ Fashion-এর অর্ডার {order_number} সফলভাবে নিশ্চিত করা হয়েছে।
 
-পেমেন্ট পদ্ধতি: ক্যাশ অন ডেলিভারি (COD)
-মোট মূল্য: {total_amount} টাকা
-
-পণ্য ডেলিভারির সময় অনুগ্রহ করে টাকা প্রস্তুত রাখবেন।
+পেমেন্টের পরিমাণ: {payment_summary}
 
 SHAZZ Fashion-এর সাথে থাকার জন্য ধন্যবাদ।`,
   api_key_configured: false,
@@ -334,7 +331,7 @@ export default function SmsSettingsManager() {
         <div className="border-t border-gray-100 pt-5">
           <h3 className="text-sm font-bold">Order Confirmation Message</h3>
           <p className="mt-1 text-xs text-gray-500">
-            আপনি এই মেসেজ সম্পূর্ণ নিজের মতো পরিবর্তন করতে পারবেন। Available placeholders: {"{customer_name}"}, {"{order_number}"}, {"{total_amount}"}, {"{store_name}"}।
+            আপনি এই মেসেজ সম্পূর্ণ নিজের মতো পরিবর্তন করতে পারবেন। Available placeholders: {"{customer_name}"}, {"{order_number}"}, {"{payment_summary}"}, {"{total_amount}"}, {"{store_name}"}।
           </p>
           <textarea
             rows={4}

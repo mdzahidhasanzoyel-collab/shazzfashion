@@ -19,6 +19,7 @@ export type SmsRecipient = {
   customer_name?: string
   order_number?: string
   total_amount?: string | number
+  payment_summary?: string
 }
 
 function normalizeBangladeshNumber(value: string): string {
@@ -130,11 +131,28 @@ export async function sendConfiguredSms(
 
   const apiKey = decryptSmsSecret(settings.sms_api_key_encrypted)
   const number = normalizeBangladeshNumber(recipient.number)
+  const paymentSummary =
+    recipient.payment_summary ?? String(recipient.total_amount ?? "")
+  const messageTemplate = settings.message_template
+    .replace(
+      "পেমেন্ট পদ্ধতি: ক্যাশ অন ডেলিভারি (COD)",
+      "পেমেন্টের পরিমাণ: {payment_summary}"
+    )
+    .replace("মোট মূল্য: {total_amount} টাকা", "")
+    .replace(
+      "পণ্য ডেলিভারির সময় অনুগ্রহ করে টাকা প্রস্তুত রাখবেন।",
+      ""
+    )
+  const templateWithPaymentSummary =
+    /\{(?:payment_summary|total_amount)\}/i.test(messageTemplate)
+      ? messageTemplate
+      : `${messageTemplate.trimEnd()}\n{payment_summary}`
 
-  const message = renderTemplate(settings.message_template, {
+  const message = renderTemplate(templateWithPaymentSummary, {
     customer_name: recipient.customer_name ?? "Customer",
     order_number: recipient.order_number ?? "",
-    total_amount: String(recipient.total_amount ?? ""),
+    total_amount: paymentSummary,
+    payment_summary: paymentSummary,
     store_name: "SHAZZ Fashion",
   })
 

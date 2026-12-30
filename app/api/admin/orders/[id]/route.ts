@@ -6,6 +6,19 @@ import type { SmsProviderSettings } from "@/lib/sms/provider"
 const allowedOrderStatuses = ["pending", "confirmed", "rejected"] as const
 const allowedPaymentStatuses = ["pending", "paid", "unpaid"] as const
 
+function formatPaymentSummary(label: string, amount: unknown): string {
+  if (
+    (typeof amount !== "number" && typeof amount !== "string") ||
+    !String(amount).trim() ||
+    !Number.isFinite(Number(amount)) ||
+    Number(amount) < 0
+  ) {
+    throw new Error(`A valid amount is required for ${label}.`)
+  }
+
+  return `${label}: ৳${String(amount).trim()}`
+}
+
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
@@ -87,7 +100,7 @@ export async function PATCH(
     // Read the current order before updating its status.
     const { data: previousOrder, error: orderReadError } = await supabase
       .from("orders")
-      .select("order_status,customer_name,customer_phone,order_number,total")
+      .select("order_status,customer_name,customer_phone,order_number,total,payment_method,payment_status,payment_amount")
       .eq("id", id)
       .maybeSingle()
 
@@ -168,6 +181,24 @@ export async function PATCH(
                 throw new Error("Customer phone number is missing.")
               }
 
+              const paymentStatus = data.payment_status ?? previousOrder.payment_status
+              const paymentSummary =
+                paymentStatus === "paid"
+                  ? formatPaymentSummary(
+                      "Paid Amount",
+                      previousOrder.payment_amount
+                    )
+                  : previousOrder.payment_method === "cod" &&
+                      ["pending", "unpaid"].includes(paymentStatus)
+                    ? formatPaymentSummary(
+                        "COD Payable",
+                        previousOrder.total
+                      )
+                    : formatPaymentSummary(
+                        "Order Total",
+                        previousOrder.total
+                      )
+
               const providerSettings: SmsProviderSettings = {
                 sms_provider: smsSettings.sms_provider,
                 sms_api_url: smsSettings.sms_api_url,
@@ -187,7 +218,8 @@ export async function PATCH(
                   number: previousOrder.customer_phone,
                   customer_name: previousOrder.customer_name ?? "Customer",
                   order_number: previousOrder.order_number ?? "",
-                  total_amount: previousOrder.total ?? "",
+                  total_amount: paymentSummary,
+                  payment_summary: paymentSummary,
                 }
               )
 
