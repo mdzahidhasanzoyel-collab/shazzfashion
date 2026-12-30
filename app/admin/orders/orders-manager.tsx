@@ -13,6 +13,7 @@ import {
   Package,
   Printer,
   ShoppingBag,
+  Trash2,
   UserRound,
   X,
 } from "lucide-react"
@@ -108,6 +109,7 @@ export default function OrdersManager({
   const [selectedOrder, setSelectedOrder] = useState<OrderRecord | null>(null)
   const [paymentProofLoadingId, setPaymentProofLoadingId] = useState<string | null>(null)
   const [paymentProofError, setPaymentProofError] = useState<string | null>(null)
+  const [isClearingOrders, setIsClearingOrders] = useState(false)
 
   async function openOrderDetails(order: OrderRecord) {
     setSelectedOrder({ ...order, payment_screenshot_url: null })
@@ -255,6 +257,39 @@ export default function OrdersManager({
     } catch (error) {
       alert(error instanceof Error ? error.message : "Payment status update failed.")
       setPaymentStatusUpdatingId(null)
+    }
+  }
+
+  async function clearAllOrders() {
+    if (!orders.length || isClearingOrders) {
+      return
+    }
+
+    const confirmed = window.confirm(
+      `Permanently delete all ${orders.length} orders? This action cannot be undone.`
+    )
+
+    if (!confirmed) {
+      return
+    }
+
+    setIsClearingOrders(true)
+
+    try {
+      const response = await fetch("/api/admin/orders", { method: "DELETE" })
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to clear orders.")
+      }
+
+      setOrders([])
+      setSelectedOrder(null)
+      alert("All orders have been cleared.")
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Unable to clear orders.")
+    } finally {
+      setIsClearingOrders(false)
     }
   }
 
@@ -462,6 +497,15 @@ export default function OrdersManager({
               <button type="button" onClick={exportPdf} disabled={!orders.length}
                 className="inline-flex min-h-10 items-center gap-2 border border-red-700 px-3 text-xs font-bold text-red-700 hover:bg-red-700 hover:text-white disabled:opacity-40">
                 <FileText size={14} /> PDF
+              </button>
+              <button
+                type="button"
+                onClick={() => void clearAllOrders()}
+                disabled={!orders.length || isClearingOrders}
+                className="inline-flex min-h-10 items-center gap-2 border border-red-700 px-3 text-xs font-bold text-red-700 hover:bg-red-700 hover:text-white disabled:opacity-40"
+              >
+                <Trash2 size={14} />
+                {isClearingOrders ? "Clearing..." : "Clear All Orders"}
               </button>
             </div>
           </div>
