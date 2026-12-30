@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 
-export async function DELETE() {
+export async function POST() {
   try {
     const supabase = await createClient()
 
@@ -27,23 +27,23 @@ export async function DELETE() {
       )
     }
 
-    const { error: deleteError } = await supabase
+    const { error: archiveError } = await supabase
       .from("orders")
-      .delete()
-      .not("id", "is", null)
+      .update({ archived_at: new Date().toISOString() })
+      .is("archived_at", null)
 
-    if (deleteError) {
-      console.error("Admin orders clear failed:", deleteError)
+    if (archiveError) {
+      console.error("Admin orders archive failed:", archiveError)
 
       return NextResponse.json(
-        { error: "Orders could not be cleared. Check the orders DELETE policy." },
+        { error: "Orders could not be removed from Order Management." },
         { status: 500 }
       )
     }
 
     return NextResponse.json({ success: true })
   } catch (error) {
-    console.error("Admin orders clear API error:", error)
+    console.error("Admin orders archive API error:", error)
 
     return NextResponse.json(
       { error: "Unexpected server error." },
