@@ -102,6 +102,24 @@ function parseJsonTemplate(
   return parsed as Record<string, string>
 }
 
+async function fetchSmsProvider(
+  input: string | URL,
+  init: RequestInit
+): Promise<Response> {
+  try {
+    return await fetch(input, init)
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      (error.name === "AbortError" || error.name === "TimeoutError")
+    ) {
+      throw new Error("SMS provider request timed out.")
+    }
+
+    throw new Error("SMS provider request failed before receiving a response.")
+  }
+}
+
 export async function sendConfiguredSms(
   settings: SmsProviderSettings,
   recipient: SmsRecipient
@@ -127,12 +145,13 @@ export async function sendConfiguredSms(
   if (settings.sms_provider === "bulksmsbd") {
     const body = new URLSearchParams({
       api_key: apiKey,
+      type: /[^\x00-\x7F]/.test(message) ? "unicode" : "text",
       senderid: settings.sms_sender_id ?? "",
       number,
       message,
     })
 
-    const response = await fetch(
+    const response = await fetchSmsProvider(
       "https://bulksmsbd.net/api/smsapi",
       {
         method: "POST",
@@ -147,29 +166,28 @@ export async function sendConfiguredSms(
 
     const responseText = (await response.text()).slice(0, 1000)
     const trimmedResponse = responseText.trim()
+    let responseCode = /^(\d{3})(?:\b|$)/.exec(trimmedResponse)?.[1] ?? null
 
-    let responseAccepted = /^202(?:\b|$)/.test(trimmedResponse)
-
-    if (!responseAccepted) {
+    if (!responseCode) {
       try {
         const parsedResponse = JSON.parse(trimmedResponse) as {
           response_code?: number | string
         }
 
-        responseAccepted =
-          String(parsedResponse.response_code ?? "") === "202"
+        responseCode = String(parsedResponse.response_code ?? "") || null
       } catch {
-        responseAccepted = false
+        responseCode = null
       }
     }
 
-    if (!response.ok || !responseAccepted) {
+    if (!response.ok || responseCode !== "202") {
       throw new Error(
-        `BulkSMSBD rejected the request (HTTP ${response.status}). Provider response: ${responseText || "(empty response)"}`
+        `BulkSMSBD rejected the request (HTTP ${response.status}${responseCode ? `, code ${responseCode}` : ""}).`
       )
     }
 
-    return responseText  }
+    return `BulkSMSBD accepted the request (HTTP ${response.status}, code 202).`
+  }
 
   if (!settings.sms_api_url) {
     throw new Error("Custom SMS API URL is missing.")
@@ -199,7 +217,7 @@ export async function sendConfiguredSms(
     values
   )
 
-  const response = await fetch(url, {
+  const response = await fetchSmsProvider(url, {
     method,
     headers,
     body: JSON.stringify(requestBody),
@@ -227,5 +245,5 @@ export async function sendConfiguredSms(
     throw new Error("SMS API response did not match the configured success pattern.")
   }
 
-  return responseText
+  return `Custom SMS API accepted the request (HTTP ${response.status}).`
 }
